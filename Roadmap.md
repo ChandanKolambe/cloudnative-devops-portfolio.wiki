@@ -1,0 +1,58 @@
+# Roadmap
+
+This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Portfolio project.  
+
+---
+
+## Day 1 – FastAPI Basics
+- Setup Python 3.12 virtual environment
+- Installed FastAPI + Uvicorn
+- Created Hello World and echo endpoints
+- Verified app running locally
+
+## Day 2 – Dependency Injection & Background Tasks
+- Implemented `Depends` for fake DB connection
+- Added Background Tasks for async logging
+- Verified endpoints `/items/` and `/process/`
+
+## Day 3 – SQLAlchemy ORM & Alembic
+- Integrated SQLAlchemy ORM with SQLite
+- Defined `User` model
+- Added `/users/` endpoint
+- Setup Alembic migrations for schema evolution
+
+## Day 4 – PostgreSQL Migration
+- Migrated database from SQLite → PostgreSQL
+- Applied Alembic migrations to create tables
+- Seeded sample users in Postgres
+- Verified `/users/` endpoint returns real data
+
+## Day 5 – CRUD APIs with Validation
+- Implemented full CRUD APIs for `/users/`
+- Added Pydantic validations for name and email
+- Error handling with proper HTTP status codes
+
+## Day 6 – Pytest Integration
+- Configured test environment (`.env.test`, `pytest.ini`, `conftest.py`)
+- Wrote unit tests for User CRUD APIs
+- Verified error handling for invalid inputs
+- All tests passed successfully
+
+## Day 7 – Prometheus Metrics
+- Integrated `prometheus-client` into FastAPI
+- Added middleware to track request counts and latency
+- Exposed `/metrics` endpoint for Prometheus scraping
+
+## Day 8 – Dockerization
+- Created `Dockerfile`, `docker-compose.yml`, `.dockerignore`
+- Built and ran containers for FastAPI + PostgreSQL
+- Applied Alembic migrations inside containers
+- Ran pytest in Docker against test DB
+- Verified endpoints via curl and Swagger
+
+## Day 9 – CI/CD Milestone
+- Built multi‑stage Dockerfile for optimized images
+- Added GitHub Actions pipeline: Docker build, Trivy scan, pytest
+- Encountered CI failures (Postgres not available)
+- Resolved by skipping DB‑dependent tests in CI
+- Pipeline stabilized: Docker build ✅, Trivy scan ✅, pytest ✅
