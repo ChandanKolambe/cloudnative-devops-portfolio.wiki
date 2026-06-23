@@ -1,5 +1,3 @@
-# Roadmap
-
 This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Portfolio project.  
 
 ---
