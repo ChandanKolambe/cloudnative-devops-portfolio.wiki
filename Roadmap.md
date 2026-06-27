@@ -54,3 +54,9 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Encountered CI failures (Postgres not available)
 - Resolved by skipping DB‑dependent tests in CI
 - Pipeline stabilized: Docker build ✅, Trivy scan ✅, pytest ✅
+
+## Day 10 – Monitoring Stack
+- Added Prometheus configuration file
+- Extended Docker Compose with Prometheus, Grafana, PostgreSQL
+- Validated scraping targets and Grafana dashboards
+- Tagged release Day 10 – Monitoring Milestone
