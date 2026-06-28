@@ -108,59 +108,7 @@ Merge pull request #7 from feature/day10-monitoring into main
 
 # 🛠️ Day 11 – Troubleshooting Logs
 
-### 1. Redis Service Not Starting
-**Log Snippet:**
-```
-Error: Connection refused (localhost:6379)
-```
-**Cause:** Redis container not included in `docker-compose.yml` service dependencies.
-**Resolution:** Added `redis` service and updated `depends_on` for `web`.
-**Validation:** `docker-compose ps` showed Redis healthy.
-
----
-
-### 2. Background Task Failures
-**Log Snippet:**
-```
-Task exception was never retrieved
-```
-**Cause:** FastAPI background task attempted Redis publish before connection ready.
-**Resolution:** Added retry logic and ensured Redis client initialized at startup.
-**Validation:** `curl -X POST /send-task` returned 200 and message stored.
-
----
-
-### 3. Dockerfile Stability Issues
-**Log Snippet:**
-```
-ModuleNotFoundError: redis
-```
-**Cause:** Redis Python client not installed in Docker image.
-**Resolution:** Updated `requirements.txt` and rebuilt image with `docker-compose build --no-cache web`.
-**Validation:** Container logs showed Redis client imported successfully.
-
----
-
-### 4. Devcontainer Config
-**Observation:** Codespaces failed to detect Redis service.
-**Resolution:** Updated `.devcontainer/devcontainer.json` to include Redis in `dockerComposeFile`.
-**Validation:** Codespaces workspace launched with Redis + FastAPI both running.
-
----
-
-### 5. Command History (Evidence)
-```
-docker-compose up --build -d
-docker-compose ps
-curl -X POST "http://localhost:8000/send-task/?msg=hello"
-docker logs cloudnative-devops-portfolio-web-1
-curl "https://.../messages/"
-```
-**Validation:** Messages persisted in Redis and retrieved via `/messages/`.
-
-# 🛠️ Day 11 – Troubleshooting Logs (Port Visibility Issue)
-
-### 8. Codespaces Port 8000 Private
+### 1. Codespaces Port 8000 Private
 **Log Snippet:**
 ```bash
 curl -i -X POST "https://<codespace-id>-8000.app.github.dev/send-task/?msg=hello"
