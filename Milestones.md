@@ -613,3 +613,64 @@ git push origin day10
 Learned how to integrate monitoring stack with FastAPI.
 Validated regression checks across app, DB, and CI.
 Corrected Git workflow to maintain milestone history.
+
+# 📄 Day 11 – Redis Integration & Stability Fixes
+
+## 🎯 Goal
+Integrate Redis with FastAPI background tasks (`/send-task/`, `/messages/`) and apply stability fixes to Dockerfile, docker‑compose, and devcontainer for Codespaces.
+
+## ⚙️ Setup & Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day11-redis
+git add .
+git commit -m "Day 11: Redis integration + stability fixes"
+git push origin feature/day11-redis
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day11-redis
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag day11
+git push origin day11
+
+# Run stack
+docker-compose up --build
+
+# Test Redis endpoints
+curl -i -X POST "http://localhost:8000/send-task/?msg=hello"
+curl -i "http://localhost:8000/messages/"
+```
+
+## 📸 Evidence
+- Screenshot: `docker-compose ps` showing Redis healthy  
+- Screenshot: `/send-task` endpoint response → `{"status":"queued","message":"hello"}`  
+- Screenshot: `/messages` endpoint response → `{"messages":["hello"]}`  
+- Screenshot: Codespaces Ports tab (FastAPI port 8000 set Public)  
+- Screenshot: CI pipeline green after fixes  
+
+## 🛠️ Troubleshooting Logs
+- **Issue:** FastAPI container failed to start with Redis dependency.  
+  - **Resolution:** Added Redis service + healthcheck in `docker-compose.yml`.  
+- **Issue:** Codespaces port 8000 defaulted to Private.  
+  - **Resolution:** Added `.devcontainer/devcontainer.json` with port visibility config.  
+- **Issue:** Dockerfile path issues for Python/Redis client.  
+  - **Resolution:** Installed dependencies system‑wide in Dockerfile.  
+
+## ✅ Validation Checklist
+- [x] Redis service healthy in Docker Compose  
+- [x] FastAPI background tasks working (`/send-task`, `/messages`)  
+- [x] Dockerfile updated with stability fixes  
+- [x] Devcontainer config applied (port visibility)  
+- [x] README updated with Redis milestone  
+- [x] Repo tagged as day11  
+
+## 📝 Notes
+Learned how to integrate Redis with FastAPI background tasks.   
+Applied stability fixes across Dockerfile, docker‑compose, and devcontainer.   
+Confirmed milestone workflow (feature → dev → main → tag → release).   
