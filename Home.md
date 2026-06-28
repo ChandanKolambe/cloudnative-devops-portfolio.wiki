@@ -5,6 +5,7 @@ This space documents my day‑by‑day journey into DevOps and SRE, complementin
 
 ## 📌 Contents
 - [Roadmap](Roadmap) – Day‑by‑Day learning plan
+- [Milestones](Milestones) - Daily Work
 - [Troubleshooting Logs](Troubleshooting-Logs) – CI/CD failures, Docker issues, fixes
 - [Architecture](Architecture) – Diagrams of FastAPI, PostgreSQL, Redis, Prometheus
 - [References](References) – Medium stories, external resources
