@@ -11,9 +11,11 @@ This page collects external resources, documentation, and learning materials tha
 
 ---
 
-## 🗄️ Databases
+## 🗄️ Databases / Messaging
 - [PostgreSQL Official Docs](https://www.postgresql.org/docs/)
 - [SQLite Documentation](https://www.sqlite.org/docs.html)
+- [Redis Documentation](https://redis.io/docs/)
+- [Redis Python Client (redis-py)](https://redis-py.readthedocs.io/en/stable/)
 
 ---
 
@@ -28,6 +30,7 @@ This page collects external resources, documentation, and learning materials tha
 - [Docker Documentation](https://docs.docker.com/)
 - [Docker Compose](https://docs.docker.com/compose/)
 - [Alembic in Docker](https://alembic.sqlalchemy.org/en/latest/cookbook.html#using-alembic-in-docker)
+- [Redis Docker Image](https://hub.docker.com/_/redis)
 
 ---
 
