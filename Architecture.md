@@ -1,6 +1,9 @@
 # Architecture
-## Current Stack (Day 10)
-- FastAPI app
-- PostgreSQL DB
-- Prometheus
-- Grafana
+
+## Current Stack (Day 11)
+
+- FastAPI app (API + background tasks)
+- PostgreSQL DB (persistent storage)
+- Redis (message queue / caching for background tasks)
+- Prometheus (metrics scraping)
+- Grafana (monitoring dashboards)
