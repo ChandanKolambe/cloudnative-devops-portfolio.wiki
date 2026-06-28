@@ -25,7 +25,7 @@ git push origin day1
 
 ## 📸 Evidence
 - Screenshot: FastAPI /echo endpoint response  
-![echo Endpoint](docs/screenshots/day%201%20echo%20endpoint.png)
+![echo Endpoint](/docs/screenshots/day%201%20echo%20endpoint.png)
 - Screenshot: FastAPI /hello endpoint response  
 ![FastAPI Hello World](docs/screenshots/day%201%20hello%20endpoint.png)
 
@@ -610,6 +610,6 @@ git push origin day10
 - [x] Repo tagged as day10
 
 ## 📝 Notes
-Learned how to integrate monitoring stack with FastAPI.
-Validated regression checks across app, DB, and CI.
+Learned how to integrate monitoring stack with FastAPI.  
+Validated regression checks across app, DB, and CI.  
 Corrected Git workflow to maintain milestone history.
