@@ -25,9 +25,9 @@ git push origin day1
 
 ## 📸 Evidence
 - Screenshot: FastAPI /echo endpoint response  
-![echo Endpoint](/docs/screenshots/day%201%20echo%20endpoint.png)
+![echo Endpoint](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%201%20echo%20endpoint.png)
 - Screenshot: FastAPI /hello endpoint response  
-![FastAPI Hello World](docs/screenshots/day%201%20hello%20endpoint.png)
+![FastAPI Hello World](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%201%20hello%20endpoint.png)
 
 ## 🛠️ Troubleshooting Logs
 **Issue:** Initial endpoint not returning JSON.  
@@ -64,11 +64,11 @@ git push
 
 ## 📸 Evidence
 - Screenshot: Background task logs showing async execution  
-![Terminal showing background task logs](docs/screenshots/day%202%20background%20task%20logs.png)
+![Terminal showing background task logs](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%202%20background%20task%20logs.png)
 - Screenshot: /items endpoint response  
-![items Endpoint](docs/screenshots/day%202%20items%20endpoint.png)
+![items Endpoint](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%202%20items%20endpoint.png)
 - Screenshot: /process endpoint response  
-![process Endpoint](docs/screenshots/day%202%20process%20endpoint.png)
+![process Endpoint](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%202%20process%20endpoint.png)
 
 ## 🛠️ Troubleshooting Logs
 - **Issue:** Background task not executing after endpoint call.
@@ -127,7 +127,7 @@ git push origin day3
 
 ## 📸 Evidence
 - Screenshot: Added `/users/` endpoint to fetch users
-![users Endpoint](docs/screenshots/day%203%20users%20endpoint.png)
+![users Endpoint](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%203%20users%20endpoint.png)
 
 ## 🛠️ Troubleshooting Logs
 - **Issue:** Alembic migration failed with No module named 'sqlalchemy'.  
@@ -182,9 +182,9 @@ pg_ctl.exe start -D "C:\Users\ckolambe\Documents\pgdata" -l logfile
 
 ## 📸 Evidence
 - Screenshot: Postgres DB running locally  
-![Postgres DB](docs/screenshots/day%204%20postgres%20DB.png)
+![Postgres DB](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%204%20postgres%20DB.png)
 - Screenshot: FastAPI /users endpoint connected to Postgres  
-![users Endpoint](docs/screenshots/day%204%20users%20endpoint.png)
+![users Endpoint](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%204%20users%20endpoint.png)
 
 ## 🛠️ Troubleshooting Logs
 **Issue:** Connection string errors (`psycopg2.OperationalError`).  
@@ -219,20 +219,20 @@ git push origin day5
 
 ## 📸 Evidence
 - Screenshot: `/users/create` endpoint creating user  
-![create user](docs/screenshots/day%205%20create%20user.png)
+![create user](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%205%20create%20user.png)
 - Screenshot: `/users/get` endpoint fetching user  
-![get user](docs/screenshots/day%205%20get%20user.png)
+![get user](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%205%20get%20user.png)
 - Screenshot: `/users/update` endpoint updating user  
-![update user](docs/screenshots/day%205%20update%20user.png)
+![update user](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%205%20update%20user.png)
 - Screenshot: `/users/delete` endpoint deleting user  
-![delete user](docs/screenshots/day%205%20delete%20user.png)
+![delete user](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%205%20delete%20user.png)
 - Screenshot: Validating All Users list  
-![get all users](docs/screenshots/day%205%20get%20all%20users.png)
+![get all users](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%205%20get%20all%20users.png)
 - Screenshot: Validating User after deletion  
-![get user after delete](docs/screenshots/day%205%20get%20user%20after%20delete.png)
+![get user after delete](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%205%20get%20user%20after%20delete.png)
 - Screenshot: Validation error for invalid email/name    
-![email id validation](docs/screenshots/day%205%20email%20id%20validation.png)  
-![name validation](docs/screenshots/day%205%20name%20validation.png)
+![email id validation](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%205%20email%20id%20validation.png)  
+![name validation](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%205%20name%20validation.png)
 
 ## 🛠️ Troubleshooting Logs
 - **Issue:** Email validation failed silently.
@@ -283,7 +283,7 @@ git push origin day6
 
 ## 📸 Evidence
 - Screenshot: Pytest results showing CRUD tests passed
-![pytest](docs/screenshots/day%206%20pytest%20unit%20tests.png)
+![pytest](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%206%20pytest%20unit%20tests.png)
 
 ## 🛠️ Troubleshooting Logs
 - **Issue:** Tests failed due to missing environment variables.
@@ -346,7 +346,7 @@ curl localhost:8000/metrics
 
 ## 📸 Evidence
 - Screenshot: `/metrics` endpoint output with Prometheus format.
-![prometheus](docs/screenshots/day%207%20prometheus%20metrics.png)
+![prometheus](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%207%20prometheus%20metrics.png)
 
 ## 🛠️ Troubleshooting Logs
 - **Issue:** Prometheus scrape failed with connection refused.
@@ -406,16 +406,16 @@ git push origin day8
 
 ## 📸 Evidence
 - Screenshot: Docker build output (portfolio-app:day8)  
-![docker-compose](docs/screenshots/day%208%20docker%20compose%20up%20build.png)
+![docker-compose](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%208%20docker%20compose%20up%20build.png)
 - Screenshot: Verify CRUD endpoints with curl  
-![docker-Swagger](docs/screenshots/day%208%20docker%20fastapi%20docs.png)
+![docker-Swagger](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%208%20docker%20fastapi%20docs.png)
 - Screenshot: /users endpoint accessed via container (curl)  
-![docker-POST-endpoint](docs/screenshots/day%208%20docker%20curl%20post%20users.png)  
-![docker-GET-endpoint](docs/screenshots/day%208%20docker%20curl%20get%20users.png)
+![docker-POST-endpoint](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%208%20docker%20curl%20post%20users.png)  
+![docker-GET-endpoint](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%208%20docker%20curl%20get%20users.png)
 - Screenshot: Alembic migration applied inside container  
-![docker-alembic-migration](docs/screenshots/day%208%20docker%20alembic%20migration.png)
+![docker-alembic-migration](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%208%20docker%20alembic%20migration.png)
 - Screenshot: Pytest results inside Docker  
-![docker-pytest](docs/screenshots/day%208%20docker%20pytest%20results.png)
+![docker-pytest](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%208%20docker%20pytest%20results.png)
 
 ## 🛠️ Troubleshooting Logs
 **Issue:** Container failed to start due to missing dependencies.
@@ -494,16 +494,16 @@ git push origin day9
 
 ## 📸 Evidence
 - Screenshot: Docker build output (portfolio-app:day9)
-  - ![Docker build success](docs/screenshots/day%209%20docker%20build.png)
-  - ![Docker build success](docs/screenshots/day%209%20docker%20compose%20build.png)
-  - ![Swagger API /docs](docs/screenshots/day%209%20swagger%20api.png)
-  - ![Docker build before](docs/screenshots/day%209%20docker%20image%20before.png)
-  - ![Docker build after](docs/screenshots/day%209%20docker%20image%20after.png)
+  ![Docker build success](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%209%20docker%20build.png)
+  ![Docker build success](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%209%20docker%20compose%20build.png)
+  ![Swagger API /docs](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%209%20swagger%20api.png)
+  ![Docker build before](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%209%20docker%20image%20before.png)
+  ![Docker build after](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%209%20docker%20image%20after.png)
 - Screenshot: GitHub Actions workflow run (success + failure cases)
-  - ![Error screenshot](docs/screenshots/day%209%20github%20actions%20failure.png)
-  - ![CI success screenshot](docs/screenshots/day%209%20ci%20success.png)
+  ![Error screenshot](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%209%20github%20actions%20failure.png)
+  ![CI success screenshot](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%209%20ci%20success.png)
 - Screenshot: Pytest results
-  - ![Codespaces terminal pytest](docs/screenshots/day%209%20pytest.png)
+  ![Codespaces terminal pytest](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%209%20pytest.png)
 
 ## 🛠️ Troubleshooting Logs
 **Issue:** CI pipeline failed on DB‑dependent tests.
@@ -571,14 +571,14 @@ git push origin day10
 
 ## 📸 Evidence
 - Screenshot: docker-compose.monitoring.yml build  
-  - ![Docker Compose Monitoring](docs/screenshots/day%2010%20docker%201.png)  
-  - ![Docker Compose Monitoring](docs/screenshots/day%2010%20docker%202.png)
+  ![Docker Compose Monitoring](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2010%20docker%201.png)  
+  ![Docker Compose Monitoring](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2010%20docker%202.png)
 - Screenshot: Prometheus targets page showing FastAPI service UP  
-  - ![Prometheus](docs/screenshots/day%2010%20prometheus.png)
+  ![Prometheus](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2010%20prometheus.png)
 - Screenshot: Grafana dashboard panels updating with metrics  
-  - ![Grafana Dashboard](docs/screenshots/day%2010%20grafana.png)
+  ![Grafana Dashboard](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2010%20grafana.png)
 - Screenshot: /metrics endpoint output  
-  - ![Metrics Endpoint](docs/screenshots/day%2010%20metrics%20api.png)
+  ![Metrics Endpoint](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2010%20metrics%20api.png)
 
 ## 🛠️ Troubleshooting Logs
 **Issue:** Prometheus scrape failed (connection refused).  
@@ -610,6 +610,6 @@ git push origin day10
 - [x] Repo tagged as day10
 
 ## 📝 Notes
-Learned how to integrate monitoring stack with FastAPI.  
-Validated regression checks across app, DB, and CI.  
+Learned how to integrate monitoring stack with FastAPI.
+Validated regression checks across app, DB, and CI.
 Corrected Git workflow to maintain milestone history.
