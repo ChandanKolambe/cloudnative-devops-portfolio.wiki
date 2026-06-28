@@ -60,3 +60,11 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Extended Docker Compose with Prometheus, Grafana, PostgreSQL
 - Validated scraping targets and Grafana dashboards
 - Tagged release Day 10 – Monitoring Milestone
+
+## Day 11 – Redis Integration & Background Tasks
+- Added Redis service to Docker Compose stack
+- Integrated FastAPI background tasks with Redis publish/subscribe
+- Verified message persistence and retrieval via /send-task and /messages endpoints
+- Updated Dockerfile and devcontainer for stability (requirements + service dependencies)
+- Adjusted CI pipeline with skip strategy for Redis-dependent tests
+- Tagged release Day 11 – Redis Milestone
