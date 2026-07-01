@@ -647,12 +647,15 @@ curl -i -X POST "http://localhost:8000/send-task/?msg=hello"
 curl -i "http://localhost:8000/messages/"
 ```
 
-## 📸 Evidence
-- Screenshot: `docker-compose ps` showing Redis healthy  
-- Screenshot: `/send-task` endpoint response → `{"status":"queued","message":"hello"}`  
-- Screenshot: `/messages` endpoint response → `{"messages":["hello"]}`  
+## 📸 Evidence  
+  ![Docker Compose Down](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2011%20docker%20compose%20down.png)  
+  ![Docker Compose Up](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2011%20docker%20compose%20up.png)  
+  ![Docker logs](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2011%20docker%20logs.png)  
+- Screenshot: `/send-task` endpoint response → `{"status":"queued","message":"hello"}`  & `/messages` endpoint response → `{"messages":["hello"]}`  
+  ![Redis Endpoint Test Fail](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2011%20redis%20test%20endpoints%20fail.jpg)  
+  ![Redis Endpoint Test Success](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2011%20redis%20test%20endpoints.jpg)  
 - Screenshot: Codespaces Ports tab (FastAPI port 8000 set Public)  
-- Screenshot: CI pipeline green after fixes  
+  ![Private 8000 port to Public](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2011%20port%20public.png)  
 
 ## 🛠️ Troubleshooting Logs
 - **Issue:** FastAPI container failed to start with Redis dependency.  
