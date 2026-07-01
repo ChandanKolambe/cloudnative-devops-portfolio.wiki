@@ -115,6 +115,8 @@ curl -i -X POST "https://<codespace-id>-8000.app.github.dev/send-task/?msg=hello
 HTTP/1.1 401 Unauthorized
 ```
 
+![Docker redis endpoint 401 error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2011%20redis%20test%20endpoints%20fail.jpg)
+
 **Cause:** In GitHub Codespaces, port 8000 was marked **Private** by default, so external requests through the `app.github.dev` tunnel failed.
 
 **Resolution:**
@@ -127,6 +129,8 @@ HTTP/1.1 401 Unauthorized
   }
   ```
 - Rebuilt container to apply settings.
+
+![private to public port](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2011%20port%20public.png)
 
 **Validation:**
 - Curl requests to `https://<codespace-id>-8000.app.github.dev/send-task/?msg=hello` returned JSON success:
