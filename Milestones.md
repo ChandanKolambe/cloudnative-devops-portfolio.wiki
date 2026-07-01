@@ -674,3 +674,73 @@ curl -i "http://localhost:8000/messages/"
 Learned how to integrate Redis with FastAPI background tasks.   
 Applied stability fixes across Dockerfile, docker‑compose, and devcontainer.   
 Confirmed milestone workflow (feature → dev → main → tag → release).   
+
+# 📄 Day 12 – Docker Packaging & Registry
+
+## 🎯 Goal
+Package the FastAPI app into a production‑ready Docker image, ensure both `docker run` and `docker compose up` workflows work seamlessly, and publish the image to Docker Hub for.
+
+## ⚙️ Setup & Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day12-packaging
+git add .
+git commit -m "Day 12: Docker packaging + registry push"
+git push origin feature/day12-packaging
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day12-packaging
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag day12
+git push origin day12
+
+# Build multi-stage image
+docker build -t chandankolambe/fastapi-app:day12 .
+
+# Run with Compose
+docker compose up --build
+
+# Run standalone with custom network
+docker network create mynet
+docker run -d --name db --network=mynet \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=portfolio_db \
+  postgres:15
+docker run -d --name web --network=mynet -p 8000:8000 \
+  -e DATABASE_URL=postgresql://postgres:postgres@db:5432/portfolio_db \
+  chandankolambe/fastapi-app:day12
+```
+
+## 📸 Evidence
+- Screenshot: docker build multi‑stage logs showing successful build  
+  ![Docker Compose Up Build](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20Docker%20compose%20up%20full%20stack%20healthy.png)  
+- Screenshot: docker run with custom network resolving db hostname  
+  ![Docker Network Fix](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20docker%20rm%20fix.png)  
+  ![Docker ps](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20docker%20ps.png)  
+- Screenshot: `/health` endpoint → `{"status":"ok"}` & `/users` POST + GET responses showing persisted data  
+  ![API Endpoint Test](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20curl%20health%20users%20endpoint.png)  
+- Screenshot: Docker Hub repo with pushed image `chandankolambe/fastapi-app:day12`  
+  ![Docker Image Push](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20docker%20image%20push.png)  
+  ![Docker Hub](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20docker%20hub%20repo.png)  
+
+## 🛠️ Troubleshooting Logs
+- **Issue:** OperationalError: could not translate host name "db"  
+  **Resolution:** Created `mynet` and attached both `db` + `web` containers.
+
+## ✅ Validation Checklist
+- [x] Multi‑stage Dockerfile builds successfully
+- [x] FastAPI app runs via docker run and docker compose
+- [x] PostgreSQL + FastAPI connected on custom network
+- [x] Image pushed to Docker Hub
+
+## 📝 Notes
+Learned how to debug container networking (`db` hostname resolution).  
+Ensured portability by supporting both Compose and standalone Docker runs.  
+published image to Docker Hub.
