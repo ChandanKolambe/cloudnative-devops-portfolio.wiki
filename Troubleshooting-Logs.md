@@ -150,6 +150,7 @@ docker logs <web-container-id>
 sqlalchemy.exc.OperationalError: could not translate host name "db" to address: Name or service not known
 ```
 **Cause:** The web container could not resolve hostname `db` because both were running without a shared network.
+
 ![Docker logs db error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20Docker%20logs%20db%20error%201.png)
 ![Docker logs db error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20Docker%20logs%20db%20error%202.png)
 ---
@@ -172,6 +173,7 @@ docker run -d --name web --network=mynet -p 8000:8000 \
 OperationalError: could not translate host name "db"
 ```
 **Cause:** Only the web container was attached to `mynet`. The db container was still on the default bridge network, so hostname resolution failed.
+
 ![Docker Network db error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20docker%20network%20db%20error%201.png)
 ![Docker Network db error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20docker%20network%20db%20error%202.png)
 ---
@@ -205,6 +207,7 @@ curl localhost:8000/users/
 [{"name":"Test","email":"test@example.com","id":1}]
 ```
 ✅ Both containers now shared the `mynet` network, hostname `db` resolved correctly, and FastAPI connected to Postgres.
+
 ![Docker Network fix](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20docker%20rm%20fix.png)
 ---
 
