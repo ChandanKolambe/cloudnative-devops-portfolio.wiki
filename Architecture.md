@@ -7,3 +7,4 @@
 - Redis (message queue / caching for background tasks)
 - Prometheus (metrics scraping)
 - Grafana (monitoring dashboards)
+- Docker Hub registry (image distribution)
