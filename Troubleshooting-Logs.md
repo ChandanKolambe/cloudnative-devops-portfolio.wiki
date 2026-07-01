@@ -136,3 +136,77 @@ HTTP/1.1 401 Unauthorized
 - `/messages/` endpoint showed persisted Redis messages.
 ---
 
+# 🛠️ Day 12 – Troubleshooting Logs
+
+## 1. Initial DB Connection Error
+**Command:**
+```bash
+docker run -d -p 8000:8000 \
+  chandankolambe/fastapi-app:day12
+docker logs <web-container-id>
+```
+**Log Snippet:**
+```sql
+sqlalchemy.exc.OperationalError: could not translate host name "db" to address: Name or service not known
+```
+**Cause:** The web container could not resolve hostname `db` because both were running without a shared network.
+
+---
+
+## 2. Network Created but Misconfigured
+**Command:**
+```bash
+docker run -d --name db \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=portfolio_db \
+  postgres:15
+docker network create mynet
+docker run -d --name web --network=mynet -p 8000:8000 \
+  -e DATABASE_URL=postgresql://postgres:postgres@db:5432/portfolio_db \
+  chandankolambe/fastapi-app:day12
+```
+**Log Snippet:**
+```plaintext
+OperationalError: could not translate host name "db"
+```
+**Cause:** Only the web container was attached to `mynet`. The db container was still on the default bridge network, so hostname resolution failed.
+
+---
+
+## 3. Fix: Remove and Re‑Add Containers to Network
+**Command:**
+```bash
+docker rm -f web db
+docker network create mynet   # already existed, error ignored
+docker run -d --name db --network=mynet \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=portfolio_db \
+  postgres:15
+docker run -d --name web --network=mynet -p 8000:8000 \
+  -e DATABASE_URL=postgresql://postgres:postgres@db:5432/portfolio_db \
+  chandankolambe/fastapi-app:day12
+docker logs <web-container-id>
+```
+**Log Snippet:**
+```plaintext
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000
+```
+'test' commands:
+```
+curl localhost:8000/health
+{"status":"ok"}
+curl -X POST localhost:8000/users/ -H "Content-Type: application/json" \   -d '{"name":"Test","email":"test@example.com"}'
+curl localhost:8000/users/
+[{"name":"Test","email":"test@example.com","id":1}]
+```
+✅ Both containers now shared the `mynet` network, hostname `db` resolved correctly, and FastAPI connected to Postgres.
+
+---
+
+## 📌 Outcome
+- **Identified root cause:** DB container not on same network.
+- **Fixed by removing containers and re‑running both on `mynet`.**
+- Verified API endpoints worked end‑to‑end.
