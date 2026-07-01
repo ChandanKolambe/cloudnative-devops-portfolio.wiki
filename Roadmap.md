@@ -66,3 +66,9 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Integrated FastAPI background tasks with Redis publish/subscribe
 - Verified message persistence and retrieval via /send-task and /messages endpoints
 - Updated Dockerfile and devcontainer for stability (requirements + service dependencies)
+
+## Day 12 – Docker Packaging & Registry
+- Built production-ready multi-stage Docker image inside Codespaces
+- Verified `docker run` and `docker compose up` workflows with custom network
+- Added non-root user and environment defaults for portability
+- Pushed image to Docker Hub (`chandankolambe/cloudnative-devops-portfolio`)
