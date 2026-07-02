@@ -78,3 +78,8 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Added branch protection rules (main branch requires passing CI before merge)
 - Introduced repo hygiene files (CODEOWNERS, CONTRIBUTING.md, SECURITY.md)
 - Integrated GitHub Container Registry (GHCR) alongside Docker Hub for CI/CD pipeline
+
+## Day 14 – Kubernetes Local Deployment
+- Installed Minikube and kubectl for local Kubernetes environment
+- Created Kubernetes manifests (`deployment.yaml`, `service.yaml`) for FastAPI app and PostgreSQL DB
+- Verified pods running and services
