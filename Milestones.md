@@ -799,3 +799,82 @@ git push origin v0.13.0
 Learned how to enforce Git discipline with branch protection and semantic versioning.
 Stabilized CI/CD pipeline by fixing GHCR naming issues.
 Improved repo hygiene with contributor and security guidelines.
+
+---
+
+# 📄 Day 14 – Kubernetes Local Deployment
+
+## 🎯 Goal
+Deploy FastAPI + PostgreSQL on a local Kubernetes cluster (Kind), validate pods and services, and ensure application endpoints are accessible via Kubernetes networking.
+
+## ⚙️ Setup & Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day14-k8s-baseline
+git add .
+git commit -m "Day 14: Kubernetes local deployment"
+git push origin feature/day14-k8s-baseline
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day14-k8s-baseline
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag day14
+git push origin day14
+
+# Create Kind cluster
+kind create cluster --name day14-cluster
+kubectl get nodes
+kubectl cluster-info
+
+# Apply Postgres manifests
+kubectl apply -f k8s/postgres-deployment.yaml
+kubectl apply -f k8s/postgres-service.yaml
+
+# Apply FastAPI manifests
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/pod.yaml
+
+# Verify pods and logs
+kubectl get pods -o wide
+kubectl logs <fastapi-pod>
+kubectl logs <postgres-pod>
+```
+
+## 📸 Evidence 
+- Screenshot: Kind cluster creation and node readiness (`kubectl get nodes`)
+- Screenshot: Postgres deployment + service applied, pod running healthy 
+- Screenshot: FastAPI deployment initially failing (`CrashLoopBackOff`) until DB created 
+- Screenshot: FastAPI deployment re‑applied, two pods running successfully 
+- Screenshot: Standalone FastAPI pod recreated with `DATABASE_URL` env var, logs showing Uvicorn startup 
+- Screenshot: `kubectl describe deployment fastapi-deployment` showing replicas and GHCR image reference 
+- Screenshot: `kubectl logs` for FastAPI pods → Application startup complete 
+- Screenshot: `kubectl logs` for Postgres pod → DB initialized and ready 
+
+## 🛠️ Troubleshooting Logs 
+**Issue:** FastAPI pods failed with CrashLoopBackOff because Postgres service was missing.
+**Resolution:** Applied `postgres-deployment.yaml` and `postgres-service.yaml`.
+
+**Issue:** Standalone FastAPI pod update rejected (immutable spec).
+**Resolution:** Deleted pod and re‑applied manifest with `DATABASE_URL` env var.
+
+## ✅ Validation Checklist 
+- [x] Kind cluster created and node Ready 
+- [x] Postgres deployment + service healthy 
+- [x] FastAPI deployment scaled to 2 pods, both Running 
+- [x] Standalone FastAPI pod recreated with correct env vars 
+- [x] Logs confirmed FastAPI + Postgres connected successfully 
+
+## 📝 Notes 
+Learned how to manage Kubernetes manifests for both deployments and standalone pods.  
+Debugged CrashLoopBackOff by ensuring DB service readiness.  
+Handled immutable pod spec errors by deleting and re‑applying manifests.  
+Validated FastAPI endpoints running inside Kubernetes cluster.  
+Tagged release Day 14 – Kubernetes Deployment milestone.  
+
+---
