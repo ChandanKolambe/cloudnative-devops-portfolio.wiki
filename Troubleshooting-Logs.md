@@ -249,7 +249,7 @@ Error: invalid reference format: repository name must be lowercase
 
 **Validation:** Merge allowed once CI passed.
 
-https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2013%20main%20branch%20ruleset%20check.png
+![Main branch push declined](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2013%20main%20branch%20ruleset%20check.png)
 
 ## Outcome
 - **Identified root cause:** GHCR uppercase naming + branch protection enforcement.
