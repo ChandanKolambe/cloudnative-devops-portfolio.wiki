@@ -824,8 +824,8 @@ git merge dev
 git push origin main
 
 # Tag milestone
-git tag day14
-git push origin day14
+git tag v0.14.0
+git push origin v0.14.0
 
 # Create Kind cluster
 kind create cluster --name day14-cluster
@@ -848,13 +848,21 @@ kubectl logs <postgres-pod>
 
 ## 📸 Evidence 
 - Screenshot: Kind cluster creation and node readiness (`kubectl get nodes`)
+  ![Kind Cluster Creation.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2014%20Kind%20Cluster%20Creation.png)
 - Screenshot: Postgres deployment + service applied, pod running healthy 
+  ![Healthy pods startup](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2014%20FastAPI%20Logs%20(Healthy%20Startup).png)
 - Screenshot: FastAPI deployment initially failing (`CrashLoopBackOff`) until DB created 
-- Screenshot: FastAPI deployment re‑applied, two pods running successfully 
+  ![FastAPI Pods Recovering to Running](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2014%20FastAPI%20Pods%20Recovering%20to%20Running.png)
+- Screenshot: FastAPI deployment, two pods running successfully 
+  ![Initial FastAPI Pod + Deployment Apply](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2014%20Initial%20FastAPI%20Pod%20%2B%20Deployment%20Apply.png)
 - Screenshot: Standalone FastAPI pod recreated with `DATABASE_URL` env var, logs showing Uvicorn startup 
+  ![FastAPI Deployment Patched with DATABASE_URL](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2014%20FastAPI%20Deployment%20Patched%20with%20DATABASE_URL.png)
 - Screenshot: `kubectl describe deployment fastapi-deployment` showing replicas and GHCR image reference 
+  ![ReplicaSet Verification](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2014%20ReplicaSet%20Verification.png)
 - Screenshot: `kubectl logs` for FastAPI pods → Application startup complete 
+  ![Node & System Pods Health](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2014%20Node%20%26%20System%20Pods%20Health.png)
 - Screenshot: `kubectl logs` for Postgres pod → DB initialized and ready 
+  ![Postgres Logs (Initialization & Ready State)](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2014%20Postgres%20Logs%20(Initialization%20%26%20Ready%20State).png)
 
 ## 🛠️ Troubleshooting Logs 
 **Issue:** FastAPI pods failed with CrashLoopBackOff because Postgres service was missing.
