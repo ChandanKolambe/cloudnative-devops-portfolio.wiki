@@ -1,6 +1,6 @@
 # Architecture
 
-## Current Stack (Day 11)
+## Current Stack (Day 13)
 
 - FastAPI app (API + background tasks)
 - PostgreSQL DB (persistent storage)
