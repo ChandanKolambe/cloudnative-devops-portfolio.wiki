@@ -8,3 +8,5 @@
 - Prometheus (metrics scraping)
 - Grafana (monitoring dashboards)
 - Docker Hub registry (image distribution)
+- GitHub Container Registry (GHCR)
+- GitHub Actions pipeline
