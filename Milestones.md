@@ -747,3 +747,54 @@ docker run -d --name web --network=mynet -p 8000:8000 \
 Learned how to debug container networking (`db` hostname resolution).  
 Ensured portability by supporting both Compose and standalone Docker runs.  
 published image to Docker Hub.
+
+# 📄 Day 13 – Git Enhancements & CI Stability
+
+## 🎯 Goal
+Strengthen repository discipline with branch protection, semantic versioning, and contributor/security guidelines. Integrate GitHub Container Registry (GHCR) alongside Docker Hub, and stabilize CI/CD pipeline with pinned Trivy versions.
+
+## ⚙️ Setup & Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day13-git-enhancements
+git add .
+git commit -m "Day 13: Git discipline + CI stability"
+git push origin feature/day13-git-enhancements
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day13-git-enhancements
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone with semantic versioning
+git tag v0.13.0
+git push origin v0.13.0
+```
+
+## 📸 Evidence
+- Screenshot: Branch protection settings in GitHub (main requires CI pass)
+
+- Screenshot: GHCR image push with lowercase repository name
+  ![GHCR image push](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day13-ghcr-scan-fix.png)
+
+## 🛠️ Troubleshooting Logs
+- **Issue:** GHCR image scan failed due to uppercase repo name.
+  **Resolution:** Enforced lowercase ${{ github.repository }} in workflow.
+
+- **Issue:** Push to main rejected by branch protection.
+  **Resolution:** Adopted workflow: commit → dev → PR → main after CI success.
+
+## ✅ Validation Checklist
+- [x] Branch protection rules applied (main requires CI pass)
+- [x] Semantic versioning adopted (v0.13.0)
+- [x] GHCR integration successful with lowercase image names
+- [x] CI pipeline stabilized with pinned Trivy versions
+- [x] Repo hygiene files added (CODEOWNERS, CONTRIBUTING.md, SECURITY.md)
+
+## 📝 Notes
+Learned how to enforce Git discipline with branch protection and semantic versioning.
+Stabilized CI/CD pipeline by fixing GHCR naming issues.
+Improved repo hygiene with contributor and security guidelines.
