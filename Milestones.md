@@ -778,7 +778,8 @@ git push origin v0.13.0
 - Screenshot: Branch protection settings in GitHub (main requires CI pass)
 
 - Screenshot: GHCR image push with lowercase repository name
-  ![GHCR image push](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day13-ghcr-scan-fix.png)
+  ![GHCR image](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2013%20ghcr%20image.png)
+  ![GHCR image CI push](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2013%20image%20push%20ghcr%20ci.png)
 
 ## 🛠️ Troubleshooting Logs
 - **Issue:** GHCR image scan failed due to uppercase repo name.
