@@ -219,3 +219,39 @@ Both containers now shared the `mynet` network, hostname `db` resolved correctly
 - **Identified root cause:** DB container not on same network.
 - **Fixed by removing containers and re‑running both on `mynet`.**
 - Verified API endpoints worked end‑to‑end.
+---
+
+# 🛠️ Day 13 – Troubleshooting Logs
+
+## 1. GHCR Image Scan Failure
+**Log Snippet:**
+
+```plaintext
+Error: invalid reference format: repository name must be lowercase
+```
+
+**Cause:** GitHub Container Registry image name used uppercase letters (ChandanKolambe).
+
+**Resolution:** Updated workflow to lowercase ${{ github.repository }} before running Trivy scan.
+
+**Validation:**Trivy scan succeeded on GHCR image.
+
+## 2. Branch Protection Merge Block
+**Log Snippet:**
+
+```plaintext
+! [remote rejected] main -> main (protected branch hook declined)
+```
+
+**Cause:** Attempted to push directly to main while branch protection required passing CI.
+
+**Resolution:** Fixed workflow: commit → dev → PR → main after CI success.
+
+**Validation:** Merge allowed once CI passed.
+
+https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2013%20main%20branch%20ruleset%20check.png
+
+## Outcome
+- **Identified root cause:** GHCR uppercase naming + branch protection enforcement.
+- **Fixed by Lowercasing GHCR image names in workflow and adopting dev → PR → main merge flow.**
+- CI pipeline stabilized and branch protection rules enforced successfully.
