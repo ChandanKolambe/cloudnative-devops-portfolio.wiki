@@ -279,7 +279,7 @@ Created and applied `postgres-deployment.yaml` and `postgres-service.yaml` to pr
 **Validation:**
 Postgres pod and service came up healthy, FastAPI deployment re-applied, and pods transitioned to **Running** state.
 
-![Pod Crash Error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day14-pod-crash-error.png)
+![Pod Crash Error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2014%20CrashLoopBackOff%20Error%20Logs%20(FastAPI).png)
 
 ---
 
@@ -291,7 +291,7 @@ Deleted the old standalone pod (`kubectl delete pod fastapi-pod`) and re-applied
 **Validation:**
 Standalone FastAPI pod recreated successfully, logs showed Uvicorn startup, and `/health` endpoint returned `{"status":"ok"}`.
 
-![Pod Update Error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day14-pod-update-error.png)
+![Pod Update Error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2014%20Postgres%20Deployment%20%2B%20Service%20Apply.png)
 
 ---
 
