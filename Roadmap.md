@@ -72,3 +72,9 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Verified `docker run` and `docker compose up` workflows with custom network
 - Added non-root user and environment defaults for portability
 - Pushed image to Docker Hub (`chandankolambe/cloudnative-devops-portfolio`)
+
+## Day 13 – Git Enhancements & CI Fixes
+- Implemented semantic versioning strategy (v0.13.0 release)
+- Added branch protection rules (main branch requires passing CI before merge)
+- Introduced repo hygiene files (CODEOWNERS, CONTRIBUTING.md, SECURITY.md)
+- Integrated GitHub Container Registry (GHCR) alongside Docker Hub for CI/CD pipeline
