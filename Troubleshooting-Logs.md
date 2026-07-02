@@ -255,3 +255,48 @@ https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/re
 - **Identified root cause:** GHCR uppercase naming + branch protection enforcement.
 - **Fixed by Lowercasing GHCR image names in workflow and adopting dev → PR → main merge flow.**
 - CI pipeline stabilized and branch protection rules enforced successfully.
+---
+
+# 🛠️ Day 14 – Troubleshooting Logs
+
+## 1. FastAPI Deployment Failing (DB Not Created)
+**Command:**
+```bash
+kubectl apply -f k8s/deployment.yaml
+kubectl get pods
+kubectl logs <fastapi-pod>
+```
+**Log Snippet:**
+```plaintext
+CrashLoopBackOff
+```
+**Cause:**
+FastAPI pods failed because the PostgreSQL service was missing — DB YAML files had not been applied.
+
+**Resolution:**
+Created and applied `postgres-deployment.yaml` and `postgres-service.yaml` to provision the database.
+
+**Validation:**
+Postgres pod and service came up healthy, FastAPI deployment re-applied, and pods transitioned to **Running** state.
+
+![Pod Crash Error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day14-pod-crash-error.png)
+
+---
+
+## 2. Standalone Pod Still Crashing
+
+**Resolution:**
+Deleted the old standalone pod (`kubectl delete pod fastapi-pod`) and re-applied the updated manifest with env vars.
+
+**Validation:**
+Standalone FastAPI pod recreated successfully, logs showed Uvicorn startup, and `/health` endpoint returned `{"status":"ok"}`.
+
+![Pod Update Error](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day14-pod-update-error.png)
+
+---
+
+### 📌 Outcome
+- **Identified root causes:** Missing DB manifests.
+- **Fixed by:** Creating Postgres deployment/service and deleting/re-applying FastAPI pod with correct env vars.
+- Verified both Deployment pods and standalone pod running cleanly, connected to Postgres, and serving endpoints.
+---
