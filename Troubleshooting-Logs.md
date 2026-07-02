@@ -210,12 +210,12 @@ curl -X POST localhost:8000/users/ -H "Content-Type: application/json" \   -d '{
 curl localhost:8000/users/
 [{"name":"Test","email":"test@example.com","id":1}]
 ```
-✅ Both containers now shared the `mynet` network, hostname `db` resolved correctly, and FastAPI connected to Postgres.
+Both containers now shared the `mynet` network, hostname `db` resolved correctly, and FastAPI connected to Postgres.
 
 ![Docker Network fix](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2012%20docker%20rm%20fix.png)
 ---
 
-## 📌 Outcome
+## Outcome
 - **Identified root cause:** DB container not on same network.
 - **Fixed by removing containers and re‑running both on `mynet`.**
 - Verified API endpoints worked end‑to‑end.
