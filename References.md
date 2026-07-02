@@ -35,6 +35,11 @@ This page collects external resources, documentation, and learning materials tha
 
 ---
 
+## ☸️ Kubernetes & Orchestration
+- [Kubernetes Documentation](https://kubernetes.io/)
+
+---
+
 ## ⚙️ CI/CD & Security
 - [GitHub Actions Documentation](https://docs.github.com/actions)
 - [Trivy Security Scanner](https://aquasecurity.github.io/trivy/)
