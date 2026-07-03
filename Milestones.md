@@ -974,13 +974,15 @@ curl http://<nodeIP>:30080/metrics
 ## Evidence
 
 - **Screenshot:** Kind cluster creation and node readiness (`kubectl get nodes`)
-- **Screenshot:** FastAPI deployment with ConfigMap + Secret applied
+  ![Clusters Pods Services](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day15-services-configs-secrets/docs/screenshots/day%2015/Cluster%20Pods%20Services.png)
 - **Screenshot:** Postgres pod running with PVC mounted
-- **Screenshot:** Redis deployment applied, `REDIS_URL` visible in FastAPI pod environment variables
+  ![Persistence](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day15-services-configs-secrets/docs/screenshots/day%2015/Persistence.png)
 - **Screenshot:** Prometheus UI via port-forward (`localhost:9090`)
+  ![Prometheus](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day15-services-configs-secrets/docs/screenshots/day%2015/Prometheus.png)
 - **Screenshot:** Grafana dashboard accessible (`localhost:3000`)
+  ![Grafana](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day15-services-configs-secrets/docs/screenshots/day%2015/Grafana.png)
 - **Screenshot:** Successful FastAPI CRUD operations via curl
-- **Screenshot:** `/metrics` endpoint exposing Prometheus metrics
+  ![FastAPI Endpoints CRUD](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day15-services-configs-secrets/docs/screenshots/day%2015/FastAPI%20Endpoints%20CRUD.png)
 
 ## Troubleshooting Logs
 
