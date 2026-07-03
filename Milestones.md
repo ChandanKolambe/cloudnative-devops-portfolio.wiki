@@ -886,3 +886,124 @@ Validated FastAPI endpoints running inside Kubernetes cluster.
 Tagged release Day 14 – Kubernetes Deployment milestone.  
 
 ---
+
+# 📄 Day 15 – Kubernetes Advanced Services & Monitoring
+
+## 🎯 Goal
+Integrate Redis, persistent Postgres storage, and monitoring stack (Prometheus + Grafana) into the Kubernetes cluster, validate FastAPI endpoints, and ensure observability of the application.
+
+## ⚙️ Setup & Commands
+
+```bash
+# Feature branch workflow
+git checkout -b feature/day15-k8s-services-monitoring
+git add .
+git commit -m "Day 15: Kubernetes advanced services + monitoring"
+git push origin feature/day15-k8s-services-monitoring
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day15-k8s-services-monitoring
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag v0.15.0
+git push origin v0.15.0
+
+# Create Kind cluster
+kind create cluster --name day15-cluster
+kubectl config use-context kind-day15-cluster
+kubectl get nodes
+kubectl cluster-info
+```
+
+## Apply Configurations and Deployments
+- Apply ConfigMap, Secret, FastAPI Deployment + Service:
+  ```bash
+  kubectl apply -f k8s/configmap.yaml
+  kubectl apply -f k8s/secret.yaml
+  kubectl apply -f k8s/deployment.yaml
+  kubectl apply -f k8s/fastapi-service.yaml
+  ```
+- Apply Postgres manifests with PVC:
+  ```bash
+  kubectl apply -f k8s/postgres-pvc.yaml
+  kubectl apply -f k8s/postgres-deployment.yaml)
+  kubectl apply -f k8s/postgres-service.yaml)
+  ```
+- Apply Redis manifests:
+  ```bash
+  kubectl apply -f k8s/redis-deployment.yaml)
+  kubectl apply -f k8s/redis-service.yaml)
+  ```
+- Apply monitoring stack:
+  ```bash
+  kubectl apply -f monitoring/prometheus-configmap.yaml)
+  kubectl apply -f monitoring/prometheus-deployment.yaml)
+  kubectl apply -f monitoring/prometheus-service.yaml)
+  kubectl apply -f monitoring/grafana-deployment.yaml)
+  kubectl apply -f monitoring/grafana-service.yaml)
+  ```
+ 
+## Verification and Testing Steps:
+- Verify pods, services, and logs:
+```bash 
+kubectl get pods 
+kubectl get svc 
+kubectl logs -l app=fastapi 
+kubectl exec -it fastapi-deployment-<pod> -- printenv | grep REDIS_URL 
+```
+- Port-forward dashboards:
+```bash 
+kubectl port-forward svc/prometheus 9090:9090 
+kubectl port-forward svc/grafana 3000:3000 
+```
+- Test FastAPI endpoints:
+```bash 
+curl -X POST "http://<nodeIP>:30080/send-task/?msg=hello" 
+curl http://<nodeIP>:30080/messages/ 
+curl -X POST http://<nodeIP>:30080/users/ -H "Content-Type: application/json" -d '{"name":"Chandan","email":"chandan@example.com"}' 
+curl http://<nodeIP>:30080/users/ 
+curl http://<nodeIP>:30080/health 
+curl http://<nodeIP>:30080/metrics 
+```
+
+## Evidence
+
+- **Screenshot:** Kind cluster creation and node readiness (`kubectl get nodes`)
+- **Screenshot:** FastAPI deployment with ConfigMap + Secret applied
+- **Screenshot:** Postgres pod running with PVC mounted
+- **Screenshot:** Redis deployment applied, `REDIS_URL` visible in FastAPI pod environment variables
+- **Screenshot:** Prometheus UI via port-forward (`localhost:9090`)
+- **Screenshot:** Grafana dashboard accessible (`localhost:3000`)
+- **Screenshot:** Successful FastAPI CRUD operations via curl
+- **Screenshot:** `/metrics` endpoint exposing Prometheus metrics
+
+## Troubleshooting Logs
+
+**Issue:** FastAPI pods failed due to incorrect DB secret encoding.
+**Resolution:** Re-applied `secret.yaml` with base64‑encoded `DATABASE_URL`, restarted deployment.
+```
+echo -n "postgresql://postgres:postgres@db:5432/portfolio_db" | base64
+```
+
+## Validation Checklist
+
+- [x] Kind cluster created and node Ready
+- [x] ConfigMap + Secret applied successfully
+- [x] FastAPI deployment running with DB + Redis connectivity
+- [x] Postgres PVC mounted and DB service healthy
+- [x] Prometheus and Grafana deployed and accessible via port-forward
+- [x] FastAPI endpoints tested with CRUD + background tasks
+- [x] `/metrics` endpoint exposing Prometheus metrics
+
+## Notes
+* Learned how to integrate multiple services (Postgres, Redis, Prometheus, Grafana) into Kubernetes.
+* Debugged secret encoding issues and rollout restarts.
+* Validated persistence with PVC and observability with monitoring stack.
+* Tagged release v0.15.0 – Kubernetes Advanced Services & Monitoring milestone.
+
+---
