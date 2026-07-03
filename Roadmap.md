@@ -92,3 +92,9 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Deployed Prometheus and Grafana monitoring stack, verified dashboards via port‑forward
 - Tested FastAPI endpoints (/users, /send-task, /messages, /health, /metrics) with curl
 - Troubleshot secret updates and rollout restarts for FastAPI deployment until pods recovered successfully
+
+## Day 16 – Kubernetes Namespace & RBAC
+- Created new Kubernetes namespace (portfolio-ns) to isolate application resources
+- Applied Role and RoleBinding manifests to enforce RBAC for FastAPI and Postgres services
+- Deployed FastAPI + Postgres into the namespace, confirmed pods and services scoped correctly
+- Ensured monitoring stack (Prometheus + Grafana) also deployed under namespace with correct RBAC permissions
