@@ -83,3 +83,12 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Installed Minikube and kubectl for local Kubernetes environment
 - Created Kubernetes manifests (`deployment.yaml`, `service.yaml`) for FastAPI app and PostgreSQL DB
 - Verified pods running and services
+
+## Day 15 – Kubernetes Advanced Services & Monitoring
+- Created new Kind cluster (day15-cluster) and verified node/system pod health
+- Applied Kubernetes manifests for ConfigMap, Secret, FastAPI Deployment + Service
+- Integrated PostgreSQL with PVC for persistent storage and verified DB service readiness
+- Added Redis deployment + service, confirmed REDIS_URL environment variable in FastAPI pods
+- Deployed Prometheus and Grafana monitoring stack, verified dashboards via port‑forward
+- Tested FastAPI endpoints (/users, /send-task, /messages, /health, /metrics) with curl
+- Troubleshot secret updates and rollout restarts for FastAPI deployment until pods recovered successfully
