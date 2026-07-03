@@ -1009,3 +1009,130 @@ echo -n "postgresql://postgres:postgres@db:5432/portfolio_db" | base64
 * Tagged release v0.15.0 – Kubernetes Advanced Services & Monitoring milestone.
 
 ---
+
+# 📄 Day 16 – Kubernetes Namespace & RBAC
+
+## 🎯 Goal
+Isolate workloads into a dedicated namespace, configure RBAC with ServiceAccount, Role, and RoleBinding for FastAPI, and ensure secure access to ConfigMaps and Secrets.
+
+## ⚙️ Setup & Commands
+
+```bash
+# Feature branch workflow
+git checkout -b feature/day16-k8s-namespace-rbac
+git add .
+git commit -m "Day 16: Kubernetes namespace + RBAC"
+git push origin feature/day16-k8s-namespace-rbac
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day16-k8s-namespace-rbac
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag v0.16.0
+git push origin v0.16.0
+
+# Reset Kind cluster
+kind delete cluster --name cloudnative-cluster
+kubectl config delete-cluster kind-cloudnative-cluster
+kubectl config unset contexts.kind-cloudnative-cluster
+kind create cluster --name cloudnative-cluster
+kubectl cluster-info
+```
+
+## Apply Namespace & RBAC
+```bash
+kubectl apply -f k8s/namespace.yaml --validate=false
+kubectl apply -f k8s/fastapi-serviceaccount.yaml
+kubectl apply -f k8s/fastapi-role.yaml
+kubectl apply -f k8s/fastapi-rolebinding.yaml
+kubectl get ns
+kubectl get sa -n cloudnative-devops
+kubectl get role,rolebinding -n cloudnative-devops
+```
+
+#£ Apply Configurations and Deployments
+
+```bash
+# Configs
+kubectl apply -f k8s/configmap.yaml -n cloudnative-devops
+kubectl apply -f k8s/secret.yaml -n cloudnative-devops
+
+# Postgres
+kubectl apply -f k8s/postgres-pvc.yaml -n cloudnative-devops
+kubectl apply -f k8s/postgres-deployment.yaml -n cloudnative-devops
+kubectl apply -f k8s/postgres-service.yaml -n cloudnative-devops
+
+# Redis
+kubectl apply -f k8s/redis-deployment.yaml -n cloudnative-devops
+kubectl apply -f k8s/redis-service.yaml -n cloudnative-devops
+
+# FastAPI
+kubectl apply -f k8s/deployment.yaml -n cloudnative-devops
+kubectl apply -f k8s/fastapi-service.yaml -n cloudnative-devops
+
+# Monitoring stack
+kubectl apply -f monitoring/prometheus-configmap.yaml -n cloudnative-devops
+kubectl apply -f monitoring/prometheus-deployment.yaml -n cloudnative-devops
+kubectl apply -f monitoring/prometheus-service.yaml -n cloudnative-devops
+kubectl apply -f monitoring/grafana-deployment.yaml -n cloudnative-devops
+kubectl apply -f monitoring/grafana-service.yaml -n cloudnative-devops
+```
+
+## Verification and Testing Steps
+```bash
+kubectl get pods -n cloudnative-devops
+kubectl describe pod fastapi-deployment-<pod-id> -n cloudnative-devops
+kubectl logs fastapi-deployment-<pod-id> -n cloudnative-devops
+kubectl get sa -n cloudnative-devops
+kubectl get role,rolebinding -n cloudnative-devops
+```
+*Verified FastAPI pods bound to fastapi-sa.*
+*Confirmed ConfigMap and Secret values injected correctly.*
+*Checked monitoring stack pods running in namespace.*
+
+## Evidence 
+- Screenshot: Namespace creation and ServiceAccount listing (`kubectl get ns`, `kubectl get sa`). 
+  ![Namespace & RBAC Validation.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/Namespace%20%26%20RBAC%20Validation.png)
+- Screenshot: Role + RoleBinding applied (`kubectl get role,rolebinding`). 
+  ![Cluster Setup & Namespace Creation.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/Cluster%20Setup%20%26%20Namespace%20Creation.png)
+- Screenshot: Application & Monitoring Deployment
+  ![Application & Monitoring Deployment.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/Application%20%26%20Monitoring%20Deployment.png)
+
+## Troubleshooting Logs 
+**Issue:** FastAPI pods failed due to missing Secrets.  
+**Resolution:** Applied secret.yaml before deployment.
+  
+**Issue:** RoleBinding misconfigured.  
+**Resolution:** Corrected roleRef to match fastapi-role.
+
+**Issue:** Image mismatch.  
+**Resolution:** Retagged and pushed Docker image to GHCR + Docker Hub.
+```bash
+docker build -t ghcr.io/chandankolambe/cloudnative-devops-portfolio/app:0.16.0 .
+docker push ghcr.io/chandankolambe/cloudnative-devops-portfolio/app:0.16.0
+docker tag ghcr.io/chandankolambe/cloudnative-devops-portfolio/app:0.16.0 chandankolambe/fastapi-app:0.16.0
+docker push chandankolambe/fastapi-app:0.16.0
+kubectl rollout restart deployment fastapi-deployment -n cloudnative-devops
+```
+
+## Validation Checklist  
+- [x] Namespace `cloudnative-devops` created  
+- [x] ServiceAccount `fastapi-sa` applied  
+- [x] Role + RoleBinding applied successfully  
+- [x] ConfigMap + Secret injected into pods  
+- [x] FastAPI deployment bound to ServiceAccount  
+- [x] Postgres + Redis pods running in namespace  
+- [x] Monitoring stack deployed in namespace   
+
+## Notes
+* Learn how to isolate workloads using namespaces.
+* Implement RBAC with least privilege for FastAPI.
+* Debugged RoleBinding and Secret application order.
+* Tagged release v0.16.0 – Kubernetes Namespace & RBAC milestone.
+
+---
