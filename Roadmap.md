@@ -98,3 +98,12 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Applied Role and RoleBinding manifests to enforce RBAC for FastAPI and Postgres services
 - Deployed FastAPI + Postgres into the namespace, confirmed pods and services scoped correctly
 - Ensured monitoring stack (Prometheus + Grafana) also deployed under namespace with correct RBAC permissions
+
+## Day 17 – Kubernetes Ingress & TLS
+- Deployed NGINX ingress controller to manage external routing into the cluster
+- Created TLS secret with self‑signed certificate for FastAPI service
+- Applied Ingress resource to expose FastAPI endpoints securely over HTTPS
+- Verified Ingress routing and TLS termination with curl -k https://fastapi.local
+- Tested FastAPI endpoints (/users, /send-task, /messages, /health, /metrics) via HTTPS
+- Troubleshot TLS handshake failures and resolved by routing external port 443 to internal 8443 on ingress controller
+
