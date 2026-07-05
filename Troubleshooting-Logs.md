@@ -300,3 +300,50 @@ Standalone FastAPI pod recreated successfully, logs showed Uvicorn startup, and 
 - **Fixed by:** Creating Postgres deployment/service and deleting/re-applying FastAPI pod with correct env vars.
 - Verified both Deployment pods and standalone pod running cleanly, connected to Postgres, and serving endpoints.
 ---
+
+# 🛠️ Day 17 – Troubleshooting Logs
+
+## 1. Ingress TLS Connection Failure
+
+### Command:
+```bash
+kubectl get ingress -n portfolio-ns
+kubectl describe ingress fastapi-ingress -n portfolio-ns
+kubectl get certificate -n portfolio-ns
+kubectl describe certificate fastapi-tls -n portfolio-ns
+curl -k https://fastapi.local
+```
+
+### Log Snippet:
+```
+curl: (7) Failed to connect to fastapi.local port 443: Connection refused
+```
+
+![Error connecting Endpoint first.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/Error%20connecting%20Endpoint%20first.png)
+
+**Cause:**  
+Ingress controller was listening on port 8443 internally, but external requests were routed to 443. This mismatch caused TLS handshake failures.
+
+### Resolution:
+Forwarded ingress controller service from 443 to 8443 and re-tested endpoints:
+```bash
+kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 443:443
+def kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8443:443
+curl -vk https://fastapi.local:8443/health
+curl -vk https://fastapi.local:8443/metrics
+curl -vk "https://fastapi.local:8443/send-task/?msg=hello"
+```
+
+![Port forward.png](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2017/Port%20forward.png)
+
+### Validation:
+- HTTPS requests succeeded on port 8443.
+- FastAPI endpoints (/health, /metrics, /send-task) returned expected responses.
+- TLS certificate verified by `kubectl describe secret fastapi-tls`.
+
+## 📌 Outcome
+- **Root cause:** Ingress controller port mismatch (443 vs 8443).
+- **Fix:** Routed traffic explicitly to 8443 for TLS termination.
+- **Result:** FastAPI service accessible securely via HTTPS on port 8443, with health and metrics endpoints validated.
+
+---
