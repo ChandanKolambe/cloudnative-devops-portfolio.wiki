@@ -1055,7 +1055,7 @@ kubectl get sa -n cloudnative-devops
 kubectl get role,rolebinding -n cloudnative-devops
 ```
 
-#£ Apply Configurations and Deployments
+## Apply Configurations and Deployments
 
 ```bash
 # Configs
@@ -1097,11 +1097,11 @@ kubectl get role,rolebinding -n cloudnative-devops
 
 ## Evidence 
 - Screenshot: Namespace creation and ServiceAccount listing (`kubectl get ns`, `kubectl get sa`). 
-  ![Namespace & RBAC Validation.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/Namespace%20%26%20RBAC%20Validation.png)
+  ![Namespace & RBAC Validation.png](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2016/Namespace%20%26%20RBAC%20Validation.png)
 - Screenshot: Role + RoleBinding applied (`kubectl get role,rolebinding`). 
-  ![Cluster Setup & Namespace Creation.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/Cluster%20Setup%20%26%20Namespace%20Creation.png)
+  ![Cluster Setup & Namespace Creation.png](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2016/Cluster%20Setup%20%26%20Namespace%20Creation.png)
 - Screenshot: Application & Monitoring Deployment
-  ![Application & Monitoring Deployment.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/Application%20%26%20Monitoring%20Deployment.png)
+  ![Application & Monitoring Deployment.png](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2016/Application%20%26%20Monitoring%20Deployment.png)
 
 ## Troubleshooting Logs 
 **Issue:** FastAPI pods failed due to missing Secrets.  
@@ -1136,3 +1136,87 @@ kubectl rollout restart deployment fastapi-deployment -n cloudnative-devops
 * Tagged release v0.16.0 – Kubernetes Namespace & RBAC milestone.
 
 ---
+
+# 📄 Day 17 – Kubernetes Ingress & TLS
+
+## 🎯 Goal
+Expose FastAPI service externally using Kubernetes Ingress, configure TLS for secure communication, and validate endpoints over HTTPS.
+
+## ⚙️ Setup & Commands
+
+```bash
+# Feature branch workflow
+git checkout -b feature/day17-ingress-tls
+git add .
+git commit -m "Day 17: Kubernetes ingress + TLS"
+git push origin feature/day17-ingress-tls
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day17-ingress-tls
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag v0.17.0
+git push origin v0.17.0
+```
+
+## Apply Ingress & TLS
+```bash
+# NGINX ingress controller
+kubectl apply -f k8s/ingress-nginx.yaml
+
+# TLS secret (self-signed cert)
+kubectl create secret tls fastapi-tls \
+  --cert=certs/tls.crt \
+  --key=certs/tls.key -n cloudnative-devops
+
+# Ingress resource
+yaml file: k8s/fastapi-ingress.yaml (apply below)
+kubectl apply -f k8s/fastapi-ingress.yaml -n cloudnative-devops
+```
+
+## Verify ingress and routing status:
+```bash
+kubectl get ingress -n cloudnative-devops
+default describe ingress fastapi-ingress -n cloudnative-devops # detailed info about ingress resource.
+```
+Verify with:
+- `kubectl get pods -n cloudnative-devops`
+- `kubectl get svc -n cloudnative-devops`
+- `curl -k https://fastapi.local/users/`
+- `curl -k https://fastapi.local/health`
+- `curl -k https://fastapi.local/metrics`
+Verified ingress routing to FastAPI service.
+Confirmed TLS termination with self-signed certificate.
+Endpoints accessible securely over HTTPS.
+
+## 📸 Evidence:
+- Screenshot: Ingress resource created and listed (`kubectl get ingress`)  
+  ![Ingress Resource Created with TLS Rule.png](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2017/Ingress%20Resource%20Created%20with%20TLS%20Rule.png)
+  ![Ingress Controller Pod Running.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/Ingress%20Controller%20Pod%20Running.png)
+- Screenshot: TLS secret applied (`kubectl get secret fastapi-tls`)  
+  ![TLS Certificate.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/TLS%20Certificate.png)
+- Screenshot: FastAPI endpoints accessible via HTTPS (`curl -k https://fastapi.local/health`)  
+  ![HTTPS Health Endpoint Verified via Curl 1.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/HTTPS%20Health%20Endpoint%20Verified%20via%20Curl%201.png)
+  ![HTTPS Health Endpoint Verified via Curl 2.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2017/HTTPS%20Health%20Endpoint%20Verified%20via%20Curl%202.png)
+
+## 🛠️ Troubleshooting Logs:
+- Issue: Ingress TLS Connection Failure
+  Resolution: Forwarded ingress controller service from `443` to `8443`.
+ 
+## ✅ Validation Checklist:
+- [x] NGINX ingress controller deployed 
+- [x] TLS secret created and applied 
+- [x] FastAPI ingress resource applied successfully 
+- [x] Endpoints accessible via HTTPS (/users, /health, /metrics) 
+- [x] Verified secure communication with TLS termination 
+
+## 📝 Notes:
+* learned how to configure Kubernetes Ingress for external access.
+* Implemented TLS with self-signed certificates for secure communication.
+* Debugged routing and certificate issues to ensure FastAPI endpoints are accessible over HTTPS.
+* Tagged release v0.17.0 – Kubernetes Ingress & TLS milestone.
