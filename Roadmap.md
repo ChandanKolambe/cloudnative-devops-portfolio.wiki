@@ -113,3 +113,10 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Applied updated deployment manifests and verified pod restart behavior under simulated failures
 - Observed Kubernetes automatically restarting unhealthy pods via liveness probe
 - Confirmed readiness probe prevented traffic routing until pods were stable
+
+## Day 19 – Kubernetes Service Types & Networking
+- Explored different Kubernetes service types (ClusterIP, NodePort, LoadBalancer) for FastAPI and Postgres
+- Configured FastAPI service as NodePort to enable external access from Kind cluster
+- Verified service endpoints with kubectl get svc and confirmed NodePort routing
+- Tested FastAPI endpoints (/users, /send-task, /messages, /health, /metrics) via NodePort IP:Port mapping
+- Validated Postgres service connectivity internally using ClusterIP
