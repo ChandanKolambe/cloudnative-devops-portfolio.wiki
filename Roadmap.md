@@ -107,3 +107,9 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Tested FastAPI endpoints (/users, /send-task, /messages, /health, /metrics) via HTTPS
 - Troubleshot TLS handshake failures and resolved by routing external port 443 to internal 8443 on ingress controller
 
+## Day 18 – Kubernetes Probes & Resource Limits
+- Added liveness and readiness probes to FastAPI deployment for health checks and traffic gating
+- Defined CPU/memory requests and limits to ensure resource guarantees and prevent noisy‑neighbor issues
+- Applied updated deployment manifests and verified pod restart behavior under simulated failures
+- Observed Kubernetes automatically restarting unhealthy pods via liveness probe
+- Confirmed readiness probe prevented traffic routing until pods were stable
