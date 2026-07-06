@@ -1293,3 +1293,89 @@ kubectl get pods -n cloudnative-devops -w
 l learned how to configure probes for resilience and resource limits for stability. Validated automatic pod restart behavior and readiness gating. Adjusted probe thresholds and resource values to balance reliability and performance. Tagged release v0.18.0 – Kubernetes Probes & Resource Limits milestone.
 
 ---
+
+# 📄 Day 19 – Kubernetes Metrics Server & HPA
+
+## 🎯 Goal
+Deploy Metrics Server to enable resource monitoring, configure Horizontal Pod Autoscaler (HPA) for FastAPI, and validate autoscaling behavior under load.
+
+## ⚙️ Setup & Commands
+### Bash Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day19-hpa
+git add .
+git commit -m "Day 19: Kubernetes metrics-server + HPA"
+git push origin feature/day19-hpa
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day19-hpa
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag v0.19.0
+git push origin v0.19.0
+```
+### Deploy Metrics Server
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+kubectl get deployment metrics-server -n kube-system
+kubectl logs -n kube-system deploy/metrics-server
+```
+### Patch Metrics Server for TLS
+```bash
+kubectl -n kube-system patch deployment metrics-server \
+  --type='json' -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+kubectl rollout restart deployment metrics-server -n kube-system
+kubectl top nodes
+kubectl top pods -n cloudnative-devops
+```
+### Apply HPA and Verify
+```bash
+kubectl apply -f k8s/hpa.yaml
+kubectl get hpa -n cloudnative-devops
+kubectl describe hpa fastapi-hpa -n cloudnative-devops
+```
+### Load Testing & Verification Steps:
+```bash
+kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8443:443
+def test with hey:
+hay -z 60s -c 50 https://fastapi.local:8443/health
+kubectl get hpa fastapi-hpa -n cloudnative-devops --watch 
+kubectl get pods -n cloudnative-devops --watch 
+```
+> Verified Metrics Server patched with `--kubelet-insecure-tls`.
+> Confirmed `kubectl top` commands returned metrics.
+> Observed HPA scaling FastAPI pods up under load and scaling down when idle.
+
+## 📸 Evidence
+- **Screenshot:** Metrics Server patched with insecure TLS argument [View Image](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/feature/day19-hpa/docs/screenshots/day%2019/Patching%20Metrics%20Server%20for%20Insecure%20TLS.png)
+  ![Metrics Server Deployment Attempt](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day19-hpa/docs/screenshots/day%2019/Metrics%20Server%20Deployment%20Attempt.png)
+  ![Patching Metrics Server for Insecure TLS](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day19-hpa/docs/screenshots/day%2019/Patching%20Metrics%20Server%20for%20Insecure%20TLS.png)
+- **Screenshot:** HPA resource created and scaling events visible.
+  ![HPA Created for FastAPI Deployment](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day19-hpa/docs/screenshots/day%2019/HPA%20Created%20for%20FastAPI%20Deployment.png)
+  ![HPA details after scale up](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day19-hpa/docs/screenshots/day%2019/HPA%20details%20after%20scale%20up.png)
+  ![HPA Scale‑Down Recovery](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day19-hpa/docs/screenshots/day%2019/HPA%20Scale%E2%80%91Down%20Recovery.png)
+- **Screenshot:** Load test results (hey) showing increased CPU usage and pod scaling.
+  ![Load test hey pushes FastAPI pods to high CPU](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day19-hpa/docs/screenshots/day%2019/Load%20test%20hey%20pushes%20FastAPI%20pods%20to%20high%20CPU.png)
+  ![Port Forwarding Setup](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day19-hpa/docs/screenshots/day%2019/Port%20Forwarding%20Setup.png)
+
+## 🛠️ Troubleshooting Logs
+- **Issue:** Metrics Server failed to provide metrics due to TLS handshake errors.
+  **Resolution:** Patched deployment with `--kubelet-insecure-tls` and restarted rollout.
+
+## ✅ Validation Checklist 
+- [x] Metrics Server deployed and patched with insecure TLS 
+- [x] kubectl top nodes/pods returned metrics successfully 
+- [x] HPA applied and observed scaling events under load 
+- [x] FastAPI endpoints responsive during scaling 
+- [x] Ingress routing corrected via port‑forward 8443:443 
+
+## 📝 Notes
+Learned how to configure Metrics Server for monitoring, patch TLS issues, and validate HPA scaling under real load. Debugged ingress routing mismatch and confirmed autoscaling behavior. Tagged release v0.19.0 – Kubernetes Metrics Server & HPA milestone.
+
+---
