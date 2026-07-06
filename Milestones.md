@@ -1272,13 +1272,15 @@ kubectl get pods -n cloudnative-devops -w
  
 ## 📸 Evidence 
 - Screenshot: Deployment manifest showing liveness/readiness probes  
-- Screenshot: Pod restart event triggered by liveness probe  
-- Screenshot: Readiness probe delaying traffic routing until pod healthy  
-- Screenshot: Pod description showing CPU/memory requests & limits 
+  ![Pod Probe Configuration & Events.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day18-probes-resources/docs/screenshots/day%2018/Pod%20Probe%20Configuration%20%26%20Events.png)
+- Screenshot: Endpoint Tested  
+  ![Health Endpoint Validation Post‑Recovery.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day18-probes-resources/docs/screenshots/day%2018/Health%20Endpoint%20Validation%20Post%E2%80%91Recovery.png)
  
 ## 🛠️ Troubleshooting Logs 
-**Issue:** Pod failed to restart after simulated crash.
-**Resolution:** Corrected liveness probe path to /health and re-applied deployment.
+**Issue:** Pod failed to restart after simulated crash.  
+**Resolution:** Corrected liveness probe path to /health and re-applied deployment.  
+  ![Deployment YAML with Invalid Probe Paths.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day18-probes-resources/docs/screenshots/day%2018/Deployment%20YAML%20with%20Invalid%20Probe%20Paths.png)  
+  ![FastAPI Pod Restart Evidence (Liveness Probe Failure).png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day18-probes-resources/docs/screenshots/day%2018/FastAPI%20Pod%20Restart%20Evidence%20(Liveness%20Probe%20Failure).png)
  
 ## ✅ Validation Checklist 
 - [x] Liveness probe applied and verified  
