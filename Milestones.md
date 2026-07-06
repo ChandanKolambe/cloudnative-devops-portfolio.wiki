@@ -1220,3 +1220,74 @@ Endpoints accessible securely over HTTPS.
 * Implemented TLS with self-signed certificates for secure communication.
 * Debugged routing and certificate issues to ensure FastAPI endpoints are accessible over HTTPS.
 * Tagged release v0.17.0 – Kubernetes Ingress & TLS milestone.
+
+---
+
+# 📄 Day 18 – Kubernetes Probes & Resource Limits
+
+## 🎯 Goal
+Add liveness and readiness probes to FastAPI deployment, define CPU/memory requests & limits, and validate pod restart behavior under failure scenarios.
+
+## ⚙️ Setup & Commands
+
+### Bash Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day18-probes-resources
+git add .
+git commit -m "Day 18: Kubernetes probes + resource limits"
+git push origin feature/day18-probes-resources
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day18-probes-resources
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag v0.18.0
+git push origin v0.18.0
+```
+
+### Apply Probes & Resource Limits
+```bash
+# FastAPI deployment with probes and resource limits
+kubectl apply -f k8s/deployment.yaml -n cloudnative-devops
+
+# Verify probes
+kubectl describe deployment fastapi-deployment -n cloudnative-devops | grep -A5 Liveness
+kubectl describe deployment fastapi-deployment -n cloudnative-devops | grep -A5 Readiness
+
+# Verify resource requests/limits
+kubectl describe pod fastapi-deployment-<pod-id> -n cloudnative-devops | grep -A5 "Limits"
+```
+
+### Verification and Testing Steps
+```bash
+# Watch pod status
+kubectl get pods -n cloudnative-devops -w
+```
+ 
+## 📸 Evidence 
+- Screenshot: Deployment manifest showing liveness/readiness probes  
+- Screenshot: Pod restart event triggered by liveness probe  
+- Screenshot: Readiness probe delaying traffic routing until pod healthy  
+- Screenshot: Pod description showing CPU/memory requests & limits 
+ 
+## 🛠️ Troubleshooting Logs 
+**Issue:** Pod failed to restart after simulated crash.
+**Resolution:** Corrected liveness probe path to /health and re-applied deployment.
+ 
+## ✅ Validation Checklist 
+- [x] Liveness probe applied and verified  
+- [x] Readiness probe applied and verified  
+- [x] Pod restart triggered successfully under failure  
+- [x] Resource requests and limits enforced  
+- [x] FastAPI endpoints responsive after probe validation  
+
+## 📝 Notes  
+l learned how to configure probes for resilience and resource limits for stability. Validated automatic pod restart behavior and readiness gating. Adjusted probe thresholds and resource values to balance reliability and performance. Tagged release v0.18.0 – Kubernetes Probes & Resource Limits milestone.
+
+---
