@@ -347,3 +347,43 @@ curl -vk "https://fastapi.local:8443/send-task/?msg=hello"
 - **Result:** FastAPI service accessible securely via HTTPS on port 8443, with health and metrics endpoints validated.
 
 ---
+
+# 🛠️ Day 19 – Troubleshooting Logs
+
+## 1. Metrics Server Not Providing Metrics
+
+### Command:
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+kubectl get deployment metrics-server -n kube-system
+kubectl top pods -n cloudnative-devops
+```
+
+### Log Snippet:
+```
+error: Metrics API not available
+```
+**Cause:**  
+Metrics Server pods were running but failing TLS handshake with kubelets, so the Metrics API was unavailable.
+
+**Resolution:**  
+Patched the deployment to add `--kubelet-insecure-tls` argument and restarted rollout:
+```bash
+kubectl -n kube-system patch deployment metrics-server \
+  --type='json' -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+kubectl rollout restart deployment metrics-server -n kube-system
+```
+
+![Patching Metrics Server for Insecure TLS.png](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/feature/day19-hpa/docs/screenshots/day%2019/Patching%20Metrics%20Server%20for%20Insecure%20TLS.png)
+
+### Validation:
+`kubectl top nodes` and `kubectl top pods -n cloudnative-devops` returned metrics successfully.
+
+---
+
+## 📌 Outcome
+- **Root causes identified:** Metrics Server TLS handshake failure.
+- **Fixes applied:** Patched Metrics Server with `--kubelet-insecure-tls`.
+- **Result:** Metrics available.
+
+---
