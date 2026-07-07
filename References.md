@@ -37,7 +37,14 @@ This page collects external resources, documentation, and learning materials tha
 
 ## ☸️ Kubernetes & Orchestration
 - [Kubernetes Documentation](https://kubernetes.io/)
+- [Ingress NGINX Controller](https://kubernetes.github.io/ingress-nginx/)
+- [Kubernetes Metrics Server](https://github.com/kubernetes-sigs/metrics-server)
 
+---
+
+
+## 🎛 Helm
+- [Helm](https://helm.sh/docs/)
 ---
 
 ## ⚙️ CI/CD & Security
