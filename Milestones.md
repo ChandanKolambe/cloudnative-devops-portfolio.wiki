@@ -1379,3 +1379,102 @@ kubectl get pods -n cloudnative-devops --watch
 Learned how to configure Metrics Server for monitoring, patch TLS issues, and validate HPA scaling under real load. Debugged ingress routing mismatch and confirmed autoscaling behavior. Tagged release v0.19.0 – Kubernetes Metrics Server & HPA milestone.
 
 ---
+
+# 📄 Day 20 – Helm Chart Basics
+
+## 🎯 Goal
+Create a Helm chart for the FastAPI app, parameterize key values (image, replicas, resources, probes), test `helm install` and `helm upgrade`, and commit chart to repository.
+
+## ⚙️ Setup & Commands
+
+### Bash Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day20-helm-chart
+git add .
+git commit -m "Day 20: Helm chart basics"
+git push origin feature/day20-helm-chart
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day20-helm-chart
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag v0.20.0
+git push origin v0.20.0
+```
+
+### Build & Push Image
+```bash
+docker build -t ghcr.io/chandankolambe/cloudnative-devops-portfolio/app:0.20.0 .
+docker push ghcr.io/chandankolambe/cloudnative-devops-portfolio/app:0.20.0
+```
+
+### Helm Chart Lint & Install
+```bash
+helm lint helm/fastapi
+helm install fastapi helm/fastapi -n cloudnative-devops --create-namespace
+kubectl get pods -n cloudnative-devops
+kubectl describe deployment fastapi-fastapi-deployment -n cloudnative-devops
+```
+
+### Uninstall & Cleanup
+```bash
+helm uninstall fastapi -n cloudnative-devops
+helm list -n cloudnative-devops
+kubectl delete deploy fastapi-deployment -n cloudnative-devops
+kubectl delete svc fastapi-service -n cloudnative-devops 
+kubectl get all -n cloudnative-devops 
+```
+
+### Re‑install & Verify 
+```bash 
+helm install fastapi helm/fastapi -n cloudnative-devops --create-namespace 
+helm lint helm/fastapi 
+kubectl get pods -n cloudnative-devops 
+```
+ 
+### Upgrade Workflow 
+```bash 
+# Edited values.yaml → changed replicaCount: 3 
+ealm upgrade fastapi helm/fastapi - n cloudnative‑devops 
+kubectl get pods ‑ n cloudnative‑devops 
+```
+ 
+### Verify Service 
+bash kubectl port-forward svc/fastapi-fastapi-service 8000:8000 ‑ n cloudnative‑devops curl http://localhost:8000/health 
+```
+ 
+### Final Cleanup 
+bash helm uninstall fastapi ‑ n cloudnative‑devops 
+```
+
+## 📸 Evidence
+- Screenshot: Helm chart lint & install successful
+  ![Helm Chart Deployment FastAPI Install](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2020/Helm%20Chart%20Deployment%20FastAPI%20Install.png)
+- Screenshot: Pods running after helm install.
+  ![Helm Chart Verification](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2020/Helm%20Chart%20Verification.png)
+- Screenshot: Upgrade applied with replicaCount change.
+  ![Helm Upgrade & Cleanup](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2020/Helm%20Upgrade%20%26%20Cleanup.png)
+
+## 🛠️ Troubleshooting Logs
+Issue: None major encountered during chart creation, install, upgrade, and cleanup.
+tested Helm chart worked as expected after lint, install, upgrade, and uninstall cycles.
+
+## ✅ Validation Checklist  
+- [x] Helm chart created for FastAPI app  
+- [x] Image built and pushed to GHCR  
+- [x] Chart linted successfully  
+- [x] Installed chart and verified pods running  
+- [x] Upgrade tested with replicaCount change  
+- [x] Service verified via port-forward and /health endpoint  
+- [x] Chart committed to repository   
+
+## 📝 Notes
+Learned Helm chart basics: parameterization of values, install/upgrade workflow, and cleanup. Validated chart functionality end-end tagged release v0.20.0 – Helm Chart Basics milestone.
+
+---
