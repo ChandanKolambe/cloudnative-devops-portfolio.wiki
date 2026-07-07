@@ -120,3 +120,11 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Verified service endpoints with kubectl get svc and confirmed NodePort routing
 - Tested FastAPI endpoints (/users, /send-task, /messages, /health, /metrics) via NodePort IP:Port mapping
 - Validated Postgres service connectivity internally using ClusterIP
+
+## Day 20 – Helm Chart Basics
+- Created initial Helm chart (helm/fastapi) for FastAPI application
+- Parameterized image repository/tag, replicas, resource requests/limits, and probes in values.yaml
+- Added Chart.yaml, values.yaml, and templates for Deployment + Service manifests
+- Tested chart installation with helm install fastapi helm/fastapi -n cloudnative-devops
+- Verified pods running successfully and health endpoint accessible after install
+- Performed upgrade test with helm upgrade fastapi helm/fastapi -n cloudnative-devops to validate chart changes
