@@ -1,6 +1,6 @@
 # Architecture
 
-## Current Stack (Day 13)
+## Current Stack (Day 20)
 
 - FastAPI app (API + background tasks)
 - PostgreSQL DB (persistent storage)
@@ -10,3 +10,7 @@
 - Docker Hub registry (image distribution)
 - GitHub Container Registry (GHCR)
 - GitHub Actions pipeline
+- Kubernetes (Kind) cluster
+- NGINX Ingress Controller (external routing + TLS)
+- Metrics Server (resource metrics for autoscaling)
+- Helm (chart packaging & deployment)
