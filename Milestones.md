@@ -1441,7 +1441,7 @@ kubectl get pods -n cloudnative-devops
 ### Upgrade Workflow 
 ```bash 
 # Edited values.yaml → changed replicaCount: 3 
-ealm upgrade fastapi helm/fastapi - n cloudnative‑devops 
+helm upgrade fastapi helm/fastapi - n cloudnative‑devops 
 kubectl get pods ‑ n cloudnative‑devops 
 ```
  
@@ -1478,3 +1478,72 @@ tested Helm chart worked as expected after lint, install, upgrade, and uninstall
 Learned Helm chart basics: parameterization of values, install/upgrade workflow, and cleanup. Validated chart functionality end-end tagged release v0.20.0 – Helm Chart Basics milestone.
 
 ---
+
+# 📄 Day 21 – Helm Chart Enhancements (ConfigMaps & Secrets)
+
+## 🎯 Goal
+Enhance the Helm chart by adding ConfigMaps and Secrets for application configuration and sensitive data, parameterize values in `values.yaml`, and validate pod behavior after upgrades.
+
+## ⚙️ Setup & Commands
+### Bash Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day21-helm-config-secrets
+git add .
+git commit -m "Day 21: Helm chart enhancements with ConfigMaps & Secrets"
+git push origin feature/day21-helm-config-secrets
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day21-helm-config-secrets
+git push origin dev
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag v0.21.0
+git push origin v0.21.0
+```
+### Helm Chart Updates
+```bash
+# Added ConfigMap and Secret templates
+helm lint helm/fastapi
+
+# Install chart with ConfigMaps & Secrets
+helm install fastapi helm/fastapi -n cloudnative-devops --create-namespace
+kubectl get pods -n cloudnative-devops
+kubectl describe pod <fastapi-pod> -n cloudnative-devops
+
+# Upgrade workflow after editing values.yaml
+helm upgrade fastapi helm/fastapi -n cloudnative-devops
+kubectl get pods -n cloudnative-devops
+```
+### Verify Service
+```bash
+kubectl port-forward svc/fastapi-fastapi-service 8000:8000 -n cloudnative-devops
+curl http://localhost:8000/health```
+### Final Cleanup
+```bash
+helm uninstall fastapi -n cloudnative-devops```
+```
+## 📸 Evidence 
+- Screenshot: Pod description showing injected environment variables from ConfigMap/Secret 
+  ![Helm Chart Deployment FastAPI Install](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2020/Helm%20Chart%20Deployment%20FastAPI%20Install.png)
+  ![Helm Chart Deployment FastAPI Install](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2020/Helm%20Chart%20Deployment%20FastAPI%20Install.png)
+- Screenshot: Upgrade applied with updated values.yaml 
+  ![Helm Chart Deployment FastAPI Install](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2020/Helm%20Chart%20Deployment%20FastAPI%20Install.png)
+- Screenshot: Health endpoint accessible after upgrade  
+
+## ✅ Validation Checklist 
+- [x] ConfigMaps added and applied via Helm chart 
+- [x] Secrets created and injected into pods securely 
+- [x] Chart linted successfully 
+- [x] Installed chart and verified pods running with configuration values 
+- [x] Upgrade tested with updated values.yaml 
+- [x] Service verified via port‑forward and /health endpoint  
+
+## 📝 Notes 
+Learned how to manage application configuration and sensitive data using Helm templates for ConfigMaps and Secrets. Validated pod behavior after upgrades and ensured secure injection of environment variables.
+
+----
