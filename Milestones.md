@@ -1529,11 +1529,12 @@ helm uninstall fastapi -n cloudnative-devops```
 ```
 ## 📸 Evidence 
 - Screenshot: Pod description showing injected environment variables from ConfigMap/Secret 
-  ![Helm Chart Deployment FastAPI Install](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2020/Helm%20Chart%20Deployment%20FastAPI%20Install.png)
-  ![Helm Chart Deployment FastAPI Install](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2020/Helm%20Chart%20Deployment%20FastAPI%20Install.png)
+  ![Helm RBAC Deployment Verification](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2021/Helm%20RBAC%20Deployment%20Verification.png)
+  ![RBAC and Namespace Validation](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2021/RBAC%20and%20Namespace%20Validation.png)
 - Screenshot: Upgrade applied with updated values.yaml 
-  ![Helm Chart Deployment FastAPI Install](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2020/Helm%20Chart%20Deployment%20FastAPI%20Install.png)
+  ![Helm Upgrade & Replica Scaling Test](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2021/Helm%20Upgrade%20%26%20Replica%20Scaling%20Test.png)
 - Screenshot: Health endpoint accessible after upgrade  
+  ![FastAPI Swagger UI Verification](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2021/FastAPI%20Swagger%20UI%20Verification.png)
 
 ## ✅ Validation Checklist 
 - [x] ConfigMaps added and applied via Helm chart 
