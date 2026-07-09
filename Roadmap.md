@@ -128,3 +128,10 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Tested chart installation with helm install fastapi helm/fastapi -n cloudnative-devops
 - Verified pods running successfully and health endpoint accessible after install
 - Performed upgrade test with helm upgrade fastapi helm/fastapi -n cloudnative-devops to validate chart changes
+
+## Day 21 – Helm Chart Enhancements
+- Extended Helm chart to include ConfigMaps and Secrets for application configuration and sensitive data
+- Parameterized environment variables (database URL, Redis host, API keys) in values.yaml
+- Mounted ConfigMaps and Secrets into FastAPI pods via Helm templates
+- Verified pods consumed updated configuration values correctly after helm upgrade
+- Confirmed FastAPI endpoints (/users, /send-task, /messages, /health, /metrics) remained functional with injected values
