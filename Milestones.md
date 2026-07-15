@@ -1547,4 +1547,100 @@ helm uninstall fastapi -n cloudnative-devops```
 ## 📝 Notes 
 Learned how to manage application configuration and sensitive data using Helm templates for ConfigMaps and Secrets. Validated pod behavior after upgrades and ensured secure injection of environment variables.
 
-----
+---
+
+# 📄 Day 22 – Observability & Security Hardening
+
+## 🎯 Goal
+Strengthen the portfolio project by introducing observability and security-focused improvements across the deployment workflow. This milestone focuses on monitoring via Prometheus and Grafana, secure health-check validation, and a more structured Helm-based deployment flow for the FastAPI application.
+
+## ⚙️ Setup & Commands
+
+### Bash Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day22-observability-security
+git add .
+git commit -m "Day 22: observability and security hardening"
+git push origin feature/day22-observability-security
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day22-observability-security
+git push origin dev
+
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag -a v0.22.0 -m "Day 22 – Observability & Security Hardening"
+git push origin v0.22.0
+```
+
+### Helm & Kubernetes Setup
+```bash
+# Bootstrap cluster and install dependencies
+setup.sh
+
+# Deploy app, infra, and monitoring charts
+helm lint charts/fastapi charts/infra charts/monitoring
+
+helm upgrade --install fastapi charts/fastapi \
+  -n cloudnative-devops --create-namespace
+
+helm upgrade --install infra charts/infra \
+  -n cloudnative-devops --create-namespace
+
+helm upgrade --install monitoring charts/monitoring \
+  -n cloudnative-devops --create-namespace
+```
+
+### Verify Pods & Services
+```bash
+kubectl get pods -n cloudnative-devops
+kubectl get svc -n cloudnative-devops
+kubectl get sa,role,rolebinding -n cloudnative-devops
+kubectl get ingress -n cloudnative-devops
+```
+
+### Verify Application Endpoints
+```bash
+kubectl port-forward svc/fastapi-service 8000:8000 -n cloudnative-devops
+
+curl http://localhost:8000/health
+curl http://localhost:8000/metrics
+curl http://localhost:8000/users/
+
+curl -vk https://fastapi.local:8443/health
+```
+
+### Final Cleanup
+```bash
+helm uninstall fastapi -n cloudnative-devops
+helm uninstall infra -n cloudnative-devops
+helm uninstall monitoring -n cloudnative-devops
+```
+
+## 📸 Evidence
+
+- Screenshot: FastAPI health, users, and metrics endpoints validated successfully  
+  ![FastAPI Health, Users, and Metrics Endpoints](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2022/FastAPI%20Health,%20Users,%20and%20Metrics%20Endpoints.png)
+
+- Screenshot: Automated tests and secure health-check validation  
+  ![FastAPI Tests & Secure Health Check](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2022/FastAPI%20Tests%20%26%20Secure%20Health%20Check.png)
+
+- Screenshot: Monitoring stack deployed successfully via Helm  
+  ![Monitoring Stack Deployed with Helm](https://raw.githubusercontent.com/ChandanKolambe/cloudnative-devops-portfolio/refs/heads/main/docs/screenshots/day%2022/Monitoring%20Stack%20Deployed%20with%20Helm.png)
+
+## ✅ Validation Checklist
+- [x] Prometheus and Grafana monitoring stack deployed via Helm
+- [x] FastAPI health endpoint validated successfully
+- [x] Metrics endpoint exposed and reachable
+- [x] Test flow and secure health-check behavior validated
+- [x] Helm deployment workflow tested for app, infra, and monitoring charts
+
+## 📝 Notes
+This milestone improved the project’s operational visibility and deployment hardening. Key lessons included setting up observability with Prometheus/Grafana, validating service health through endpoints, and organizing the Kubernetes deployment workflow using Helm charts more cleanly.
+
+---
