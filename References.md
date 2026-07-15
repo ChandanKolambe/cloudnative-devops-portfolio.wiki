@@ -50,6 +50,7 @@ This page collects external resources, documentation, and learning materials tha
 ## ⚙️ CI/CD & Security
 - [GitHub Actions Documentation](https://docs.github.com/actions)
 - [Trivy Security Scanner](https://aquasecurity.github.io/trivy/)
+- [GitHub Container Registry](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
 
 ---
 
