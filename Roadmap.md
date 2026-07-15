@@ -135,3 +135,10 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Mounted ConfigMaps and Secrets into FastAPI pods via Helm templates
 - Verified pods consumed updated configuration values correctly after helm upgrade
 - Confirmed FastAPI endpoints (/users, /send-task, /messages, /health, /metrics) remained functional with injected values
+
+## Day 22 – Observability & Security (Helm Monitoring)
+- Migrated Kubernetes manifests fully into Helm charts under root `charts/`
+- Deployed Prometheus and Grafana via Helm in `cloudnative-devops` namespace
+- Configured RBAC with ServiceAccount, Role, and RoleBinding for monitoring stack
+- Automated port‑forwarding for FastAPI (8000), Prometheus (9090), Grafana (3000), and HTTPS ingress (8443)
+- Verified Prometheus targets scraping FastAPI `/metrics`
