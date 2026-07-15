@@ -1,6 +1,6 @@
 # Architecture
 
-## Current Stack (Day 20)
+## Current Stack (Day 22)
 
 - FastAPI app (API + background tasks)
 - PostgreSQL DB (persistent storage)
@@ -14,3 +14,5 @@
 - NGINX Ingress Controller (external routing + TLS)
 - Metrics Server (resource metrics for autoscaling)
 - Helm (chart packaging & deployment)
+- cert-manager (certificate management for TLS)
+- RBAC (ServiceAccount, Role, RoleBinding for monitoring stack)
