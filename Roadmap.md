@@ -142,3 +142,9 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Configured RBAC with ServiceAccount, Role, and RoleBinding for monitoring stack
 - Automated port‑forwarding for FastAPI (8000), Prometheus (9090), Grafana (3000), and HTTPS ingress (8443)
 - Verified Prometheus targets scraping FastAPI `/metrics`
+
+## Day 23 – Kubernetes Storage (PVs, PVCs, StatefulSets)
+- Created PersistentVolumes (PVs) and PersistentVolumeClaims (PVCs) to provide durable storage for FastAPI and Postgres
+- Implemented StatefulSets for Postgres to ensure stable pod identity and persistent data across restarts
+- Tested storage persistence using kubectl delete pod and verified data remained intact after pod recreation
+- Validated PVC binding to PVs and confirmed volume mounts inside pods
