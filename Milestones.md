@@ -1644,3 +1644,86 @@ helm uninstall monitoring -n cloudnative-devops
 This milestone improved the project’s operational visibility and deployment hardening. Key lessons included setting up observability with Prometheus/Grafana, validating service health through endpoints, and organizing the Kubernetes deployment workflow using Helm charts more cleanly.
 
 ---
+
+# 📄 Day 23 – Kubernetes Storage (PVs, PVCs, StatefulSets)
+
+## 🎯 Goal
+Introduce persistent storage into the portfolio project by creating PersistentVolumes (PVs) and PersistentVolumeClaims (PVCs), and deploying Postgres with StatefulSets to ensure durable data across pod restarts.
+
+## ⚙️ Setup & Commands
+
+### Bash Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day23-storage
+git add .
+git commit -m "Day 23: Kubernetes storage with PVs, PVCs, StatefulSets"
+git push origin feature/day23-storage
+
+# Merge into dev → main
+git checkout dev
+git merge feature/day23-storage
+git push origin dev
+
+git checkout main
+git merge dev
+git push origin main
+
+# Tag milestone
+git tag -a v0.23.0 -m "Day 23 – Kubernetes Storage"
+git push origin v0.23.0
+```
+
+### Helm & Kubernetes Setup
+```bash
+# Lint updated Helm charts with storage templates
+helm lint charts/fastapi charts/postgres
+
+# Install Postgres StatefulSet with PVCs
+helm upgrade --install postgres charts/postgres \
+  -n cloudnative-devops --create-namespace
+
+# Verify pods and PVCs
+kubectl get pods -n cloudnative-devops
+kubectl get pvc -n cloudnative-devops
+kubectl get pv
+```
+
+### Test Persistence
+```bash
+# Insert sample data into Postgres
+kubectl exec -it <postgres-pod> -n cloudnative-devops -- psql -U postgres -d appdb -c "INSERT INTO test VALUES (1, 'Day23');"
+
+# Delete pod to simulate restart
+kubectl delete pod <postgres-pod> -n cloudnative-devops</kubeclt>
+ 
+# Verify data persists after pod recreation 
+kubectl exec -it <new-postgres-pod> -n cloudnative-devops -- psql -U postgres -d appdb -c "SELECT * FROM test;"
+```
+ 
+### Final Cleanup 
+```bash 
+helm uninstall postgres -n cloudnative-devops 
+kubectl get pvc -n cloudnative-devops 
+kubectl get pv 
+```
+ 
+## 📸 Evidence 
+- Screenshot: PVC bound to PV and mounted in Postgres pod  
+  ![PVPVC Binding Status.png](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2023/PVPVC%20Binding%20Status.png)
+- Screenshot: Pod restart with StatefulSet maintaining identity  
+  ![PVC Lifecycle After Helm Uninstall.png](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2023/PVC%20Lifecycle%20After%20Helm%20Uninstall.png)
+- Screenshot: Data persisted after pod deletion and recreation 
+  ![Redis PVC Persistence Test.png](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2023/Redis%20PVC%20Persistence%20Test.png)
+  ![Postgres PVC Persistence Verified.png](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2023/Postgres%20PVC%20Persistence%20Verified.png)
+ 
+## ✅ Validation Checklist 
+[x] PVs and PVCs created successfully  
+[x] StatefulSet deployed for Postgres  
+[x] PVC bound to PV and mounted in pod  
+[x] Data persisted across pod restarts  
+[x] Helm chart updated with storage templates  
+[x] Changes committed and tagged release v0.23.0  
+
+## 📝 Notes
+This milestone introduced Kubernetes storage primitives to ensure durability of application data. Learned how to configure PVs, PVCs, and StatefulSets, validate persistence across pod restarts, and integrate storage into Helm charts.
