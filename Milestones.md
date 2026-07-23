@@ -1793,8 +1793,8 @@ curl -i http://localhost:8000/health
 
 - **Screenshot: Least-Privilege Network Isolation Proof**  
   *Captures side-by-side terminal verification of a timed-out unauthorized pod next to a successful HTTP 200 OK from FastAPI.*  
-  ![Network Policy Isolation and Health Check Verification](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2024/Network%20Policy%20Isolation%20Proof.png)
-  (https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2024/Valid%20Application%20Traffic%20Validation.png)
+  ![Network Policy Isolation](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2024/Network%20Policy%20Isolation%20Proof.png)
+  ![Health Check Verification](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2024/Valid%20Application%20Traffic%20Validation.png)
 
 ## ✅ Validation Checklist
 - [x] Applied dynamic Baseline PSS policy configuration onto the target namespace  
