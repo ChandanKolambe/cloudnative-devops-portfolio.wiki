@@ -1727,3 +1727,85 @@ kubectl get pv
 
 ## 📝 Notes
 This milestone introduced Kubernetes storage primitives to ensure durability of application data. Learned how to configure PVs, PVCs, and StatefulSets, validate persistence across pod restarts, and integrate storage into Helm charts.
+
+---
+
+# 📄 Day 24 – Security Hardening (PSS, SecurityContexts & NetworkPolicies)
+
+## 🎯 Goal
+Implement a Zero-Trust security posture within the local cluster by enforcing the Kubernetes Baseline Pod Security Standard (PSS), locking container permissions via unprivileged SecurityContext definitions, and microsegmenting network traffic utilizing native NetworkPolicies.
+
+## ⚙️ Setup & Commands
+
+### Bash Commands
+```bash
+# Feature branch workflow
+git checkout -b feature/day24-security-labs
+git add .
+git commit -m "feat(security): implement PSS, securityContexts, and network policies"
+git push origin feature/day24-security-labs
+
+# Merge into dev (Using merge commit)
+git checkout dev
+git merge feature/day24-security-labs
+git push origin dev
+
+# Merge into main (Using rebase and merge flow)
+git checkout main
+git pull origin main
+
+# Sync local dev after server-side rebase
+git checkout dev
+git reset --hard main
+git push origin dev --force
+
+# Tag milestone release
+git tag -a v0.24.0 -m "Release v0.24.0: Day 24 – Security Hardening Labs"
+git push origin v0.24.0
+```
+
+### Namespace Security & Verification
+```bash
+# Verify Pod Security Standard labels applied to the workspace namespace
+kubectl get ns cloudnative-devops -o jsonpath='{.metadata.labels}' | jq .
+
+# Verify dropping of capabilities and non-root execution structures
+kubectl get deployments,statefulsets -n cloudnative-devops -o custom-columns="NAME:.metadata.name,USER:.spec.template.spec.securityContext.runAsUser,NON_ROOT:.spec.template.spec.securityContext.runAsNonRoot"
+```
+
+### Network Policy Isolation Testing
+```bash
+# Test 1: Deploy unauthorized scanner pod (Expected: HANGS / TIMEOUT due to default-deny)
+kubectl run network-tester --image=busybox -n cloudnative-devops --rm -it --restart=Never -- nc -zvw3 db 5432
+
+# Test 2: Verify authorized path routing via FastAPI application proxy
+curl -i http://localhost:8000/health
+```
+
+## 📸 Evidence
+- **Screenshot: Cluster Security Configuration State**  
+  *Shows namespace labels verifying Baseline PSS enforcement alongside all pods running cleanly.*  
+  ![Active Security Posture and Running Pods](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2024/Pod%20Security%20Standards%20%26%20Workload%20State.png)
+
+- **Screenshot: Workload Non-Root Configuration Matrix**  
+  *Displays custom-column layout documenting running users 999/10001 with true non-root status.*  
+  ![Workload Security Context Settings](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2024/Workload%20Non-Root%20Verification.png)
+
+- **Screenshot: Least-Privilege Network Isolation Proof**  
+  *Captures side-by-side terminal verification of a timed-out unauthorized pod next to a successful HTTP 200 OK from FastAPI.*  
+  ![Network Policy Isolation and Health Check Verification](https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2024/Network%20Policy%20Isolation%20Proof.png)
+  (https://github.com/ChandanKolambe/cloudnative-devops-portfolio/blob/main/docs/screenshots/day%2024/Valid%20Application%20Traffic%20Validation.png)
+
+## ✅ Validation Checklist
+- [x] Applied dynamic Baseline PSS policy configuration onto the target namespace  
+- [x] Configured non-root run profiles (999/10001) and dropped ALL capabilities across workloads  
+- [x] Stabilized container systems by establishing RuntimeDefault seccompProfiles  
+- [x] Patched PostgreSQL root authorization validation crashes using explicit PGDATA variables  
+- [x] Microsegmented cluster with default-deny-ingress and matching application-allow rules  
+- [x] Removed redundant standalone PVC templates to solve storage allocation starvation  
+- [x] Formally integrated documentation milestones across README, Changelog, and Tags  
+
+## 📝 Notes
+This lab focused on implementing hardening frameworks over local workloads. Encountered permission blockages (`chmod: Operation not permitted`) when combining unprivileged users with filesystem volumes, which was circumvented using strategic PostgreSQL container configuration paths. Confirmed that Kind's default CNI engine successfully reads and drops unmapped internal traffic arrays.
+
+---
