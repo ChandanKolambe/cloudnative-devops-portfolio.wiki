@@ -148,3 +148,13 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Implemented StatefulSets for Postgres to ensure stable pod identity and persistent data across restarts
 - Tested storage persistence using kubectl delete pod and verified data remained intact after pod recreation
 - Validated PVC binding to PVs and confirmed volume mounts inside pods
+
+## Day 24 – Security Hardening (PSS, SecurityContexts & NetworkPolicies)
+- Enforced Kubernetes Baseline PodSecurityStandard profile on the namespace via labels to restrict privileged container execution.
+- Hardened workloads with strict unprivileged securityContext settings, forcing containers to execute as non-root users and drop ALL capabilities.
+- Applied RuntimeDefault seccompProfiles across core application pod specifications to safely filter Linux system calls.
+- Resolved PostgreSQL root initialization permission errors (Operation not permitted) under non-root profiles using the custom PGDATA environment variable.
+- Implemented a default-deny-ingress NetworkPolicy to establish a zero-trust network posture inside the namespace.
+- Configured dedicated allow-ingress NetworkPolicy resources to explicitly authorize path traffic from the Ingress Controller and the FastAPI application layer.
+- Streamlined storage architecture by removing conflicting standalone PVC manifests and routing storage explicitly through unique PersistentVolume matching label selectors.
+- Validated microsegmentation rules via network scanner pods (unauthorized pods timeout, frontend routes traffic cleanly via 200 OK).
