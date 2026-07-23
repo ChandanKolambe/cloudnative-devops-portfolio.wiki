@@ -387,3 +387,94 @@ kubectl rollout restart deployment metrics-server -n kube-system
 - **Result:** Metrics available.
 
 ---
+
+# 🛠️ Day 24 – Troubleshooting Logs
+
+## 1. Storage Claims Stalled in Pending State (Volume Starvation)
+
+### Command:
+```bash
+kubectl get pvc -n cloudnative-devops
+kubectl get pods -n cloudnative-devops
+```
+
+### Log Snippet:
+```text
+NAME                                    STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+persistentvolumeclaim/data-postgres-0   Pending                                                     33m
+
+Events:
+  Type     Reason        Age   From                         Message
+  ----     ------        ----  ----                         -------
+  Warning  FailedBinding 93s   persistentvolume-controller  no persistent volumes available for this claim and no storage class is set
+```
+
+**Cause:**  
+Redundant standalone manifests (`postgres-pvc.yaml` and `redis-pvc.yaml`) were deploying first and accidentally binding to your hostPath PersistentVolumes. This starved the `postgres` StatefulSet's internal claim (`data-postgres-0`), freezing the database pod creation process.
+
+**Resolution:**  
+1. Purged the rogue files: `rm -f charts.infra.templates.postgres-pvc.yaml charts.infra.templates.redis-pvc.yaml`.
+2. Applied explicit target label selectors (`storage-target: postgres`) onto the Persistent Volume manifests.
+3. Updated the StatefulSet `volumeClaimTemplates` to explicitly query the new labels, avoiding volume competition.
+
+---
+
+## 2. PostgreSQL Runtime Permissions Failure (`Operation not permitted`)
+
+### Command:
+```bash
+kubectl logs deployment/postgres-test -n cloudnative-devops
+```
+
+### Log Snippet:
+```text
+chmod: changing permissions of '/var/lib/postgresql/data': Operation not permitted
+The files belonging to this database system will be owned by user "postgres".
+initdb: error: could not change permissions of directory "/var/lib/postgresql/data": Operation not permitted
+This user must also own the server process.
+```
+
+**Cause:**  
+Official PostgreSQL Docker images invoke an internal system initialization shell script that runs a `chmod` block on the root storage mount directory. Because we established a strict unprivileged security posture (`runAsNonRoot: true`, `runAsUser: 999`), the container didn't have system clearance to change access levels on an standard root-owned filesystem folder.
+
+**Resolution:**  
+Injected the `PGDATA` environment variable into the core container specs, routing the internal initialization sequence straight to a dedicated subdirectory path instead:
+```yaml
+env:
+- name: PGDATA
+  value: /var/lib/postgresql/data/pgdata
+```
+
+---
+
+## 3. Forbidden Immutable StatefulSet Structure Updates
+
+### Command:
+```bash
+bash .devcontainer/setup.sh
+```
+
+### Log Snippet:
+```text
+Error: UPGRADE FAILED: server-side apply failed for object cloudnative-devops/postgres apps/v1, Kind=StatefulSet: StatefulSet.apps "postgres" is invalid: spec: Forbidden: updates to statefulset spec for fields other than 'replicas', 'ordinals', 'template', 'updateStrategy', 'revisionHistoryLimit', 'persistentVolumeClaimRetentionPolicy' and 'minReadySeconds' are forbidden
+```
+
+**Cause:**  
+Modifying a StatefulSet's volume layout metadata maps into an **immutable** property framework inside the Kubernetes API server. When Helm tried to apply the new label configuration over the old, pre-existing object layout from a previous failed run, the update query was immediately blocked.
+
+**Resolution:**  
+Executed manual, zero-grace-period force purges over the localized environment cache to reset metadata layers before executing the boot sequence script:
+```bash
+helm uninstall infra -n cloudnative-devops || true
+kubectl delete statefulset postgres -n cloudnative-devops --force --grace-period=0 || true
+kubectl delete pvc --all -n cloudnative-devops
+```
+
+---
+
+## 📌 Outcome
+- **Root causes identified:** Volume storage allocation conflicts, unprivileged filesystem directory restrictions, and immutable API architecture constraints.
+- **Fixes applied:** Dropped duplicate PVC files, isolated volume structures using target selectors, injected `PGDATA` subdirectory environment paths, and cleared cluster cache layouts.
+- **Result:** Complete cluster stack deploys completely green in a clean, isolated non-root configuration.
+
+---
