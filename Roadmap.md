@@ -158,3 +158,12 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Configured dedicated allow-ingress NetworkPolicy resources to explicitly authorize path traffic from the Ingress Controller and the FastAPI application layer.
 - Streamlined storage architecture by removing conflicting standalone PVC manifests and routing storage explicitly through unique PersistentVolume matching label selectors.
 - Validated microsegmentation rules via network scanner pods (unauthorized pods timeout, frontend routes traffic cleanly via 200 OK).
+
+## Day 25 – Terraform Introduction & Infrastructure as Code
+- Created the `terraform/` directory with Terraform version and provider constraints.
+- Configured the local provider for safe local validation and added an AWS provider placeholder for future cloud infrastructure.
+- Ran `terraform init` and committed `.terraform.lock.hcl` for reproducible provider installation.
+- Verified Terraform formatting, configuration validation, provider requirements, and a no-change plan.
+- Documented Terraform prerequisites, local-versus-AWS scope, commands, and evidence screenshots.
+- Fixed the Docker publishing workflow so the image is pushed before the Trivy security scan runs.
+- Released the milestone as `v0.26.0`.
