@@ -1809,3 +1809,46 @@ curl -i http://localhost:8000/health
 This lab focused on implementing hardening frameworks over local workloads. Encountered permission blockages (`chmod: Operation not permitted`) when combining unprivileged users with filesystem volumes, which was circumvented using strategic PostgreSQL container configuration paths. Confirmed that Kind's default CNI engine successfully reads and drops unmapped internal traffic arrays.
 
 ---
+
+# 📄 Day 25 – Terraform Introduction & Infrastructure as Code
+
+## 🎯 Goal
+Introduce Terraform as the infrastructure-as-code foundation for the portfolio while keeping this milestone local-only and safe to validate.
+
+## ⚙️ Setup & Commands
+```bash
+terraform version
+terraform -chdir=terraform init
+terraform -chdir=terraform fmt -check
+terraform -chdir=terraform validate
+terraform -chdir=terraform providers
+terraform -chdir=terraform plan
+tree -a terraform
+```
+
+## 📸 Evidence
+- Screenshot: `terraform init` completed with AWS and local providers selected
+- Screenshot: `terraform validate` passed and `terraform plan` reported no changes
+- Screenshot: `tree -a terraform` showing the Terraform files and `.terraform.lock.hcl`
+- Screenshot: Terraform README showing local scope and the AWS placeholder
+
+## 🛠️ Implementation
+- Added Terraform version constraints (`>= 1.6.0, < 2.0.0`).
+- Added AWS provider constraint (`~> 5.0`) as a placeholder for future cloud resources.
+- Added local provider constraint (`~> 2.5`) for local validation exercises.
+- Generated and committed `.terraform.lock.hcl` for reproducible provider installation.
+- No AWS resources were created and no AWS credentials were required.
+
+## ✅ Validation Checklist
+- [x] Terraform initialized successfully
+- [x] Provider lock file generated
+- [x] Terraform formatting check passed
+- [x] Terraform configuration validated successfully
+- [x] Required providers listed
+- [x] Terraform plan reported no changes
+- [x] Milestone released as `v0.26.0`
+
+## 📝 Notes
+Day 25 establishes the Terraform structure before introducing real cloud resources. The local provider supports safe learning and validation, while the AWS provider is reserved for a future infrastructure milestone.
+
+---

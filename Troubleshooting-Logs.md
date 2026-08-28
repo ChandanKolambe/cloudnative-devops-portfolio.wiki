@@ -478,3 +478,44 @@ kubectl delete pvc --all -n cloudnative-devops
 - **Result:** Complete cluster stack deploys completely green in a clean, isolated non-root configuration.
 
 ---
+
+# 🛠️ Day 25 – Terraform & CI Troubleshooting
+
+## 1. Terraform Command Not Found
+
+**Log Snippet:**
+```text
+bash: terraform: command not found
+```
+
+**Cause:** Terraform was not installed in the development container or host shell.
+
+**Resolution:** Installed Terraform 1.9.8 in the user-local bin directory and added it to `PATH`:
+```bash
+mkdir -p ~/.local/bin
+curl -fsSL -o /tmp/terraform.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
+unzip -o /tmp/terraform.zip -d ~/.local/bin
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+**Validation:** `terraform version`, `init`, `fmt -check`, `validate`, `providers`, and `plan` completed successfully.
+
+## 2. Trivy Ran Before Docker Image Push
+
+**Log Snippet:**
+```text
+ image not found: ghcr.io/chandankolambe/cloudnative-devops-portfolio/app:latest
+```
+
+**Cause:** The Docker publishing workflow attempted to scan the GHCR image before pushing it.
+
+**Resolution:** Reordered the workflow so both `latest` and commit-SHA image tags are pushed before the Trivy scan runs.
+
+**Validation:** The CI build-and-test check passed, and inspection of the publish workflow confirmed that Trivy now runs after image publication.
+
+## 📌 Outcome
+- **Root causes identified:** Terraform was unavailable locally, and Trivy was scanning before image publication.
+- **Fixes applied:** Installed Terraform locally and reordered the Docker publishing steps.
+- **Result:** Terraform evidence commands pass, and the Day 25 workflow scans the published image.
+
+---

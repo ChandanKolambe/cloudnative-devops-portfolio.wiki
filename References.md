@@ -47,6 +47,14 @@ This page collects external resources, documentation, and learning materials tha
 - [Helm](https://helm.sh/docs/)
 ---
 
+## 🏗️ Infrastructure as Code
+- [Terraform Documentation](https://developer.hashicorp.com/terraform/docs)
+- [Terraform CLI Documentation](https://developer.hashicorp.com/terraform/cli)
+- [AWS Provider for Terraform](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
+- [Local Provider for Terraform](https://registry.terraform.io/providers/hashicorp/local/latest/docs)
+
+---
+
 ## ⚙️ CI/CD & Security
 - [GitHub Actions Documentation](https://docs.github.com/actions)
 - [Trivy Security Scanner](https://aquasecurity.github.io/trivy/)
