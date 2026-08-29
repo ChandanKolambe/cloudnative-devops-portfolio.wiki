@@ -1852,3 +1852,57 @@ tree -a terraform
 Day 25 establishes the Terraform structure before introducing real cloud resources. The local provider supports safe learning and validation, while the AWS provider is reserved for a future infrastructure milestone.
 
 ---
+
+# 📄 Day 26 – Local Kubernetes Namespace Management
+
+## 🎯 Goal
+Manage the `cloudnative-devops` namespace as code with Terraform, keep the local KinD cluster state consistent, and make the CI workflow reliable by installing Terraform explicitly before validation.
+
+## ⚙️ Setup & Commands
+```bash
+terraform -chdir=terraform init
+terraform -chdir=terraform fmt -check
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
+kubectl get namespace cloudnative-devops --show-labels
+terraform -chdir=terraform destroy
+terraform -chdir=terraform apply
+```
+
+### CI Workflow Update
+```yaml
+- name: Setup Terraform
+  uses: hashicorp/setup-terraform@v3
+
+- name: Validate Terraform
+  run: |
+    terraform -chdir=terraform fmt -check
+    terraform -chdir=terraform validate
+```
+
+## 📸 Evidence
+- Screenshot: Terraform plan showing `kubernetes_namespace_v1.cloudnative_devops` and the namespace labels
+- Screenshot: `terraform apply` output showing `namespace_name`, `namespace_labels`, and `namespace_uid`
+- Screenshot: `kubectl get namespace cloudnative-devops --show-labels` confirming the namespace is `Active` and labeled correctly
+- Screenshot: Terraform destroy followed by the recreate apply validating the full namespace lifecycle
+
+## 🛠️ Troubleshooting Logs
+- **Issue:** GitHub Actions validation failed because Terraform was not installed on the runner.
+  **Resolution:** Added `hashicorp/setup-terraform@v3` before format and validation steps.
+- **Issue:** Local cluster context drift caused inconsistent namespace behavior during setup.
+  **Resolution:** Standardized the provider configuration to use the KinD kubeconfig path and explicit context, then re-ran the Terraform apply cycle.
+
+## ✅ Validation Checklist
+- [x] Terraform initialized successfully
+- [x] Namespace resource created or updated through Terraform
+- [x] Namespace name, labels, and UID exposed as outputs
+- [x] CI workflow installs Terraform before validation runs
+- [x] `kubectl get namespace cloudnative-devops --show-labels` confirmed expected labels
+- [x] Destroy and reapply sequence validated the namespace lifecycle
+- [x] Release tagged as `v0.27.0`
+
+## 📝 Notes
+This milestone moved the project’s local Kubernetes namespace from a manual step into Terraform-managed infrastructure as code. The namespace lifecycle is now reproducible, easier to validate, and better aligned with the Codespaces bootstrap and CI pipeline.
+
+---
