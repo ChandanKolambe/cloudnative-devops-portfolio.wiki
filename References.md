@@ -50,8 +50,10 @@ This page collects external resources, documentation, and learning materials tha
 ## 🏗️ Infrastructure as Code
 - [Terraform Documentation](https://developer.hashicorp.com/terraform/docs)
 - [Terraform CLI Documentation](https://developer.hashicorp.com/terraform/cli)
+- [Terraform Kubernetes Provider](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs)
 - [AWS Provider for Terraform](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
 - [Local Provider for Terraform](https://registry.terraform.io/providers/hashicorp/local/latest/docs)
+- [Terraform GitHub Actions Setup](https://github.com/hashicorp/setup-terraform)
 
 ---
 

@@ -218,6 +218,59 @@ Both containers now shared the `mynet` network, hostname `db` resolved correctly
 ## Outcome
 - **Identified root cause:** DB container not on same network.
 - **Fixed by removing containers and re‑running both on `mynet`.**
+
+---
+
+# 🛠️ Day 26 – Troubleshooting Logs
+
+### 1. Terraform Context Mismatch
+**Log Snippet:**
+```bash
+Error: Kubernetes cluster unreachable
+```
+
+**Cause:** The Kubernetes provider used the default kube context, but the local Kind context was not active or not exported correctly in the shell.
+
+**Resolution:**
+- Verified the active cluster with `kubectl config current-context`
+- Confirmed the context was `kind-cloudnative-cluster`
+- Kept the context and kubeconfig path configurable via Terraform variables
+
+**Validation:** `terraform plan` and `terraform apply` completed successfully against the local cluster.
+
+### 2. CI Validation Failed Before Terraform Installed
+**Log Snippet:**
+```bash
+terraform: command not found
+```
+
+**Cause:** The GitHub Actions runner image did not include Terraform by default.
+
+**Resolution:** Added the official Terraform setup action before validation:
+```yaml
+- name: Set up Terraform
+  uses: hashicorp/setup-terraform@v3
+```
+
+**Validation:** `terraform init`, `fmt -check`, and `validate` passed in CI.
+
+### 3. Namespace Drift During Re-Apply
+**Log Snippet:**
+```bash
+~ metadata {
+  ~ labels = {
+      - "name" = "cloudnative-devops" -> null
+```
+
+**Cause:** The namespace already existed, and Terraform needed to reconcile the managed labels without losing the namespace state.
+
+**Resolution:** Applied the namespace resource with the configured labels and validated the state with `kubectl get namespace cloudnative-devops --show-labels`.
+
+**Validation:** Plan showed only in-place changes, and the namespace remained stable after apply.
+
+## Outcome
+- **Identified root cause:** local cluster context and CI runner environment drift.
+- **Fixed by stabilizing Terraform provider setup and namespace label management.**
 - Verified API endpoints worked end‑to‑end.
 ---
 

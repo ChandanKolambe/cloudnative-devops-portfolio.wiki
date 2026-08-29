@@ -167,3 +167,12 @@ This roadmap outlines the day‑by‑day progress of the CloudNative DevOps Port
 - Documented Terraform prerequisites, local-versus-AWS scope, commands, and evidence screenshots.
 - Fixed the Docker publishing workflow so the image is pushed before the Trivy security scan runs.
 - Released the milestone as `v0.26.0`.
+
+## Day 26 – Manage the local namespace
+- Configured the Kubernetes Terraform provider for the local KinD cluster.
+- Managed the `cloudnative-devops` namespace with Terraform and variable-driven labels.
+- Added namespace variables and outputs for kubeconfig, context, name, and labels.
+- Updated Codespaces setup to validate, plan, and apply the namespace before Helm deployment.
+- Fixed CI by installing Terraform explicitly before validation runs.
+- Validated app tests and Terraform configuration together.
+- Released the milestone as `v0.27.0`.
